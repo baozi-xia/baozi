@@ -1,0 +1,492 @@
+ <!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>包子电竞 - 礼物区</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    background-color:#ffe6ef;
+    font-family:system-ui,sans-serif;
+}
+
+/* 顶部导航 */
+.top-nav{
+    background:linear-gradient(180deg,#ffd1e4,#ffc2dd);
+    border-bottom:1px solid #ffadd2;
+    padding:0 24px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.nav-logo{
+    color:#d870a0;
+    font-size:20px;
+    font-weight:700;
+    letter-spacing:1px;
+    margin-right:32px;
+}
+.nav-menu{
+    display:flex;
+    gap:16px;
+}
+.nav-menu a{
+    color:#7a4460;
+    text-decoration:none;
+    font-size:19px;
+    padding:13px 24px;
+    border-radius:999px;
+    transition:0.2s;
+}
+.nav-menu a:hover,
+.nav-menu a.active{
+    background:#f488b4;
+    color:#fff;
+}
+
+/* 礼物列表区域 */
+.gift-section{
+    width:min(84vw,1160px);
+    margin:30px auto 50px;
+}
+.gift-title{
+    text-align:center;
+    color:#d870a0;
+    font-size:24px;
+    font-weight:700;
+    letter-spacing:4px;
+    margin-bottom:24px;
+}
+.gift-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+.gift-card{
+    background:linear-gradient(180deg,#fff7fb,#ffe6f2);
+    border:1px solid #ffb8dc;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 6px 16px #ff9ed155;
+    display:flex;
+    flex-direction:column;
+}
+.gift-card img{
+    width:100%;
+    aspect-ratio:1/1;
+    object-fit:cover;
+    display:block;
+}
+.gift-info{
+    padding:14px;
+    text-align:center;
+}
+.gift-name{
+    color:#7a4460;
+    font-size:17px;
+    font-weight:bold;
+    margin-bottom:6px;
+}
+.gift-price{
+    color:#d870a0;
+    font-size:16px;
+    margin-bottom:12px;
+}
+.gift-add-btn{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(180deg,#ff9ed1,#f488b4);
+    color:#fff;
+    font-size:15px;
+    cursor:pointer;
+}
+.gift-add-btn:hover{
+    filter:brightness(1.08);
+}
+
+/* 右侧购物车 */
+.cart-toggle{
+    position:fixed;
+    right:16px;
+    bottom:16px;
+    z-index:90;
+    background:#f488b4;
+    color:white;
+    padding:12px 18px;
+    border-radius:999px;
+    cursor:pointer;
+    font-weight:bold;
+}
+.cart-wrap{
+    position:fixed;
+    top:0;
+    right:-380px;
+    width:360px;
+    height:100vh;
+    background:#fff7fb;
+    border-left:1px solid #ffb8dc;
+    z-index:95;
+    transition:right 0.3s ease;
+    padding:20px;
+    overflow-y:auto;
+}
+.cart-wrap.open{
+    right:0;
+}
+.cart-item{
+    background:#ffe6ef;
+    padding:10px;
+    border-radius:14px;
+    margin-bottom:10px;
+}
+.cart-item-name{
+    color:#7a4460;
+    font-weight:bold;
+    margin-bottom:4px;
+}
+.cart-item-note{
+    font-size:13px;
+    color:#a65f7f;
+    margin-bottom:6px;
+}
+.cart-ctrl{
+    display:flex;
+    gap:6px;
+    align-items:center;
+}
+.cart-ctrl button{
+    width:24px;height:24px;
+    border:none;
+    border-radius:50%;
+    cursor:pointer;
+}
+.cart-total{
+    margin-top:16px;
+    font-weight:bold;
+    color:#b05780;
+    font-size:18px;
+}
+.cart-pay-btn{
+    width:100%;
+    margin-top:12px;
+    padding:12px;
+    border:none;
+    border-radius:16px;
+    background:#f488b4;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+/* 弹窗通用 */
+.mask{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.45);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:120;
+}
+.modal{
+    background:#fff;
+    padding:26px;
+    border-radius:24px;
+    width:80%;
+    max-width:340px;
+    text-align:center;
+}
+.modal h3{
+    color:#d878a0;
+    margin-bottom:12px;
+}
+.modal img{
+    width:220px;
+    border-radius:12px;
+    margin:12px 0;
+}
+.modal input{
+    width:100%;
+    padding:10px;
+    border:1px solid #ffb8dc;
+    border-radius:12px;
+    font-size:15px;
+    margin-bottom:12px;
+}
+.modal .btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:16px;
+    background:#f8d7e6;
+    color:#b05780;
+    margin:8px 0;
+    font-size:16px;
+    cursor:pointer;
+}
+.close{
+    margin-top:10px;
+    color:#999;
+    cursor:pointer;
+}
+.copy-tip{
+    margin-top:10px;
+    color:#7a4460;
+}
+</style>
+</head>
+<body>
+<!-- 导航 -->
+<div class="top-nav">
+    <div class="nav-logo">包子CLUB</div>
+    <div class="nav-menu">
+        <a href=" ">首页</a >
+        <a href="menu.html">三角洲</a >
+        <a href="gift.html" class="active">礼物区</a >
+        <a href="player.html">陪玩专区</a >
+        <a href="./notice.html">陪玩下单须知</a >
+        <a href="#">好评展示</a >
+    </div>
+</div>
+
+<!-- 礼物列表 -->
+<div class="gift-section">
+    <div class="gift-title">🎁 礼物区</div>
+    <div class="gift-grid">
+        <div class="gift-card">
+            <img src="zhaji.jpg">
+            <div class="gift-info">
+                <div class="gift-name">小炸鸡</div>
+                <div class="gift-price">6 元</div>
+                <button class="gift-add-btn" onclick="onGiftAdd('小炸鸡',6)">加入购物车</button>
+            </div>
+        </div>
+        <div class="gift-card">
+            <img src="bingjiling.jpg">
+            <div class="gift-info">
+                <div class="gift-name">冰激凌</div>
+                <div class="gift-price">18 元</div>
+                <button class="gift-add-btn" onclick="onGiftAdd('冰激凌',18)">加入购物车</button>
+            </div>
+        </div>
+        <div class="gift-card">
+            <img src="shutiao.jpg">
+            <div class="gift-info">
+                <div class="gift-name">薯条</div>
+                <div class="gift-price">20 元</div>
+                <button class="gift-add-btn" onclick="onGiftAdd('薯条',20)">加入购物车</button>
+            </div>
+        </div>
+        <div class="gift-card">
+            <img src="huojimian.jpg">
+            <div class="gift-info">
+                <div class="gift-name">火鸡面</div>
+                <div class="gift-price">25 元</div>
+                <button class="gift-add-btn" onclick="onGiftAdd('火鸡面',25)">加入购物车</button>
+            </div>
+        </div>
+        <div class="gift-card">
+            <img src="suannaiwan.jpg">
+            <div class="gift-info">
+                <div class="gift-name">酸奶碗</div>
+                <div class="gift-price">30 元</div>
+                <button class="gift-add-btn" onclick="onGiftAdd('酸奶碗',30)">加入购物车</button>
+            </div>
+        </div>
+        <div class="gift-card">
+            <img src="dangao.jpg">
+            <div class="gift-info">
+                <div class="gift-name">草莓蛋糕</div>
+                <div class="gift-price">40 元</div>
+                <button class="gift-add-btn" onclick="onGiftAdd('草莓蛋糕',40)">加入购物车</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 购物车 -->
+<div class="cart-toggle" id="cartToggle">🛒 购物车</div>
+<div class="cart-wrap" id="cartWrap">
+    <h3>我的购物车</h3>
+    <div id="cartList"></div>
+    <div class="cart-total">合计：<span id="totalPrice">0</span> 元</div>
+    <button class="cart-pay-btn" id="payBtn">确认支付</button>
+</div>
+
+<!-- 输入陪玩名字弹窗 -->
+<div class="mask" id="maskInputName">
+    <div class="modal">
+        <h3>填写接收礼物陪玩名字</h3>
+        <input type="text" id="giftTargetName" placeholder="必须填写">
+        <button class="btn" id="confirmAddBtn">确认加入购物车</button>
+        <div class="close" onclick="closeAll()">关闭</div>
+    </div>
+</div>
+
+<!-- 支付选择弹窗 -->
+<div class="mask" id="maskPaySelect">
+    <div class="modal">
+        <h3>选择支付方式</h3>
+        <button class="btn" onclick="showPayQr('weixin')">微信支付</button>
+        <button class="btn" onclick="showPayQr('zhifubao')">支付宝支付</button>
+        <div class="close" onclick="closeAll()">关闭</div>
+    </div>
+</div>
+
+<!-- 支付二维码弹窗 -->
+<div class="mask" id="maskPayQr">
+    <div class="modal">
+        <h3 id="payQrTitle"></h3>
+        <img id="payQrImg" src="" alt="支付码">
+        <button class="btn" id="copyOrderBtn">复制订单内容</button>
+        <p class="copy-tip">支付后发给客服派单</p >
+        <div class="close" onclick="closeAll()">关闭</div>
+    </div>
+</div>
+
+<script>
+let pendingGiftName = "";
+let pendingGiftPrice = 0;
+
+function getCart(){
+    let raw = localStorage.getItem("cartData");
+    return raw ? JSON.parse(raw) : [];
+}
+function saveCart(list){
+    localStorage.setItem("cartData", JSON.stringify(list));
+}
+
+// 点击礼物加入购物车：先弹出填写名字
+function onGiftAdd(giftName, price){
+    pendingGiftName = giftName;
+    pendingGiftPrice = price;
+    document.getElementById("giftTargetName").value = "";
+    document.getElementById("maskInputName").style.display = "flex";
+}
+
+// 确认添加礼物
+document.getElementById("confirmAddBtn").onclick = function(){
+    const targetName = document.getElementById("giftTargetName").value.trim();
+    if(!targetName){
+        alert("必须填写接收礼物的陪玩名字！");
+        return;
+    }
+    let cart = getCart();
+    // 判断：同一个礼物+同一个陪玩名字算同一个商品，数量+1
+    const exist = cart.find(item=>item.name === pendingGiftName && item.target === targetName);
+    if(exist){
+        exist.count += 1;
+    }else{
+        cart.push({
+            name: pendingGiftName,
+            price: pendingGiftPrice,
+            count: 1,
+            target: targetName
+        });
+    }
+    saveCart(cart);
+    renderCart();
+    closeAll();
+    alert("礼物已加入购物车！");
+}
+
+// 渲染购物车
+function renderCart(){
+    const cartListEl = document.getElementById("cartList");
+    const totalPriceEl = document.getElementById("totalPrice");
+    cartListEl.innerHTML = "";
+    let total = 0;
+    const cart = getCart();
+    cart.forEach((item, idx)=>{
+        total += item.price * item.count;
+        const div = document.createElement("div");
+        div.className = "cart-item";
+        div.innerHTML = `
+            <div class="cart-item-name">${item.name} ×${item.count}</div>
+            <div class="cart-item-note">送给：${item.target}</div>
+            <div class="cart-ctrl">
+                <button onclick="cartPlus(${idx})">+</button>
+                <span>${item.count}</span>
+                <button onclick="cartMinus(${idx})">-</button>
+                <button onclick="cartDel(${idx})">×</button>
+            </div>
+        `;
+        cartListEl.appendChild(div);
+    })
+    totalPriceEl.innerText = total;
+}
+
+function cartPlus(idx){
+    let cart = getCart();
+    cart[idx].count += 1;
+    saveCart(cart);
+    renderCart();
+}
+function cartMinus(idx){
+    let cart = getCart();
+    if(cart[idx].count > 1){
+        cart[idx].count -= 1;
+    }else{
+        cart.splice(idx,1);
+    }
+    saveCart(cart);
+    renderCart();
+}
+function cartDel(idx){
+    let cart = getCart();
+    cart.splice(idx,1);
+    saveCart(cart);
+    renderCart();
+}
+
+// 购物车侧边栏开关
+document.getElementById("cartToggle").onclick = function(){
+    document.getElementById("cartWrap").classList.toggle("open");
+}
+
+// 结算按钮
+document.getElementById("payBtn").onclick = function(){
+    const cart = getCart();
+    if(cart.length === 0){
+        alert("购物车是空的！");
+        return;
+    }
+    document.getElementById("maskPaySelect").style.display = "flex";
+}
+
+// 展示收款码 + 复制订单
+function showPayQr(type){
+    closeAll();
+    const titleEl = document.getElementById("payQrTitle");
+    const imgEl = document.getElementById("payQrImg");
+    if(type === "weixin"){
+        titleEl.innerText = "微信支付";
+        imgEl.src = "weixin.jpg";
+    }else{
+        titleEl.innerText = "支付宝支付";
+        imgEl.src = "zhifubao.jpg";
+    }
+    document.getElementById("maskPayQr").style.display = "flex";
+
+    document.getElementById("copyOrderBtn").onclick = function(){
+        const cart = getCart();
+        let orderText = "";
+        cart.forEach(item=>{
+            orderText += `赠送${item.name}×${item.count} 给${item.target}，`;
+        })
+        orderText += `合计：${document.getElementById("totalPrice").innerText}元`;
+        navigator.clipboard.writeText(orderText);
+        alert("订单已复制！");
+    }
+}
+
+function closeAll(){
+    document.querySelectorAll(".mask").forEach(m=>m.style.display = "none");
+}
+
+renderCart();
+</script>
+</body>
+</html>

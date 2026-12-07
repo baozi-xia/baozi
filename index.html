@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>包子电竞</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    background-color:#ffe6ef;
+    font-family:system-ui,sans-serif;
+}
+
+/* 顶部导航 */
+.top-nav{
+    background:linear-gradient(180deg,#ffd1e4,#ffc2dd);
+    border-bottom:1px solid #ffadd2;
+    padding:0 24px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.nav-logo{
+    color:#d870a0;
+    font-size:20px;
+    font-weight:700;
+    letter-spacing:1px;
+    margin-right:32px;
+}
+.nav-menu{
+    display:flex;
+    gap:16px;
+}
+.nav-menu a{
+    color:#7a4460;
+    text-decoration:none;
+    font-size:19px;
+    padding:13px 24px;
+    border-radius:999px;
+    transition:0.2s;
+}
+.nav-menu a:hover,
+.nav-menu a.active{
+    background:#f488b4;
+    color:#fff;
+}
+
+/* 轮播 */
+.banner-section{
+    padding:24px 20px 8px;
+    display:flex;
+    justify-content:center;
+}
+.banner-container{
+    width:min(84vw, 1160px);
+    aspect-ratio:1680 / 960;
+    overflow:hidden;
+    position:relative;
+}
+.banner-track{
+    width:300%;
+    height:100%;
+    display:flex;
+    transition:0.6s ease;
+}
+.banner-item{
+    width:33.3333%;
+    height:100%;
+}
+.banner-item img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+.banner-dots{
+    position:absolute;
+    bottom:14px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    gap:10px;
+}
+.dot{
+    width:11px;
+    height:11px;
+    border-radius:50%;
+    background:#ffd6e4;
+    border:1px solid #f09fb8;
+}
+.dot.active{
+    background:#f078a0;
+}
+
+/* 三个功能按钮 */
+.action-buttons{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    width:min(84vw, 1160px);
+    margin:0 auto;
+    padding:18px 0 26px;
+}
+.action-btn{
+    background:
+        radial-gradient(circle at top left,#fff 0 8%,transparent 9%),
+        radial-gradient(circle at top right,#fff 0 8%,transparent 9%),
+        radial-gradient(circle at bottom left,#fff 0 8%,transparent 9%),
+        radial-gradient(circle at bottom right,#fff 0 8%,transparent 9%),
+        linear-gradient(180deg,#fff7fb,#ffe6f2);
+    border:1px solid #ffb8dc;
+    border-radius:22px;
+    padding:22px 12px;
+    text-align:center;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+    transition:0.25s;
+}
+.action-btn::before{
+    content:"";
+    position:absolute;
+    inset:8px;
+    border:1px dashed #ff9ed1;
+    border-radius:18px;
+    pointer-events:none;
+}
+.action-btn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 22px #ff9ed177;
+}
+.action-btn .icon{
+    font-size:32px;
+    margin-bottom:8px;
+}
+.action-btn p{
+    color:#7a4460;
+    font-size:16px;
+    font-weight:700;
+    letter-spacing:2px;
+}
+
+/* 热门推荐 */
+.hot-section{
+    width:min(84vw, 1160px);
+    margin:0 auto;
+    padding:10px 0 50px;
+}
+.hot-title{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    color:#d870a0;
+    font-size:21px;
+    font-weight:700;
+    letter-spacing:4px;
+    margin-bottom:18px;
+}
+.wing{
+    font-size:24px;
+    color:#f09ed1;
+}
+.hot-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+}
+.hot-card{
+    background:linear-gradient(180deg,#fff7fb,#ffe6f2);
+    border:1px solid #ffb8dc;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 6px 16px #ff9ed155;
+    display:flex;
+    flex-direction:column;
+}
+.hot-card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    display:block;
+}
+.hot-card .info{
+    padding:14px;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+}
+.hot-card h4{
+    color:#7a4460;
+    font-size:16px;
+    margin-bottom:8px;
+}
+.hot-card p{
+    color:#a65f7f;
+    font-size:13px;
+    margin-bottom:12px;
+    flex:1;
+}
+.hot-buttons{
+    display:flex;
+    gap:8px;
+}
+.hot-buttons button{
+    flex:1;
+    padding:10px 8px;
+    border:none;
+    border-radius:14px;
+    font-size:14px;
+    cursor:pointer;
+    transition:0.2s;
+}
+.btn-detail{
+    background:#fff;
+    color:#d870a0;
+    border:1px solid #ff9ed1 !important;
+}
+.btn-detail:hover{
+    background:#ffe6f2;
+}
+.btn-cart{
+    background:linear-gradient(180deg,#ff9ed1,#f488b4);
+    color:#fff;
+}
+.btn-cart:hover{
+    filter:brightness(1.08);
+}
+
+/* 右侧购物车 */
+.cart-toggle{
+    position:fixed;
+    right:16px;
+    bottom:16px;
+    z-index:90;
+    background:#f488b4;
+    color:white;
+    padding:12px 18px;
+    border-radius:999px;
+    cursor:pointer;
+    font-weight:bold;
+}
+.cart-wrap{
+    position:fixed;
+    top:0;
+    right:-380px;
+    width:360px;
+    height:100vh;
+    background:#fff7fb;
+    border-left:1px solid #ffb8dc;
+    z-index:95;
+    transition:right 0.3s ease;
+    padding:20px;
+    overflow-y:auto;
+}
+.cart-wrap.open{
+    right:0;
+}
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#ffe6ef;
+    padding:10px;
+    border-radius:14px;
+    margin-bottom:10px;
+}
+.cart-ctrl{
+    display:flex;
+    gap:6px;
+    align-items:center;
+}
+.cart-ctrl button{
+    width:24px;height:24px;
+    border:none;
+    border-radius:50%;
+    cursor:pointer;
+}
+.cart-total{
+    margin-top:16px;
+    font-weight:bold;
+    color:#b05780;
+    font-size:18px;
+}
+.cart-pay-btn{
+    width:100%;
+    margin-top:12px;
+    padding:12px;
+    border:none;
+    border-radius:16px;
+    background:#f488b4;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+/* 弹窗通用 */
+.mask{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.45);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:120;
+}
+.modal{
+    background:#fff;
+    padding:26px;
+    border-radius:24px;
+    width:80%;
+    max-width:340px;
+    text-align:center;
+}
+.modal h3{
+    color:#d878a0;
+    margin-bottom:12px;
+}
+.modal img{
+    width:220px;
+    border-radius:12px;
+    margin:12px 0;
+}
+.modal .btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:16px;
+    background:#f8d7e6;
+    color:#b05780;
+    margin:8px 0;
+    font-size:16px;
+    cursor:pointer;
+}
+.close{
+    margin-top:10px;
+    color:#999;
+    cursor:pointer;
+}
+.copy-tip{
+    margin-top:10px;
+    color:#7a4460;
+}
+
+/* 开场动画 */
+.splash{
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    background:linear-gradient(180deg,#ffe6ef,#ffdceb);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    transition:opacity 1s ease,visibility 1s ease;
+}
+.splash.hidden{
+    opacity:0;
+    visibility:hidden;
+}
+.splash-top-text{
+    font-size:17px;
+    color:#b07088;
+    letter-spacing:4px;
+    opacity:0;
+    animation:fadeIn 1.4s ease 0.6s forwards;
+}
+.wing-box{
+    margin:36px 0;
+    opacity:0;
+    animation:fadeIn 1.4s ease 1.4s forwards;
+}
+.wing-icon{
+    font-size:86px;
+    color:#f8c8d8;
+}
+.heart-mid{
+    font-size:22px;
+    color:#ff97bb;
+    margin:0 10px;
+}
+.name-wrap{
+    text-align:center;
+    opacity:0;
+    animation:fadeIn 1.4s ease 2.4s forwards;
+}
+.shop-name{
+    font-size:42px;
+    color:#b05780;
+    font-weight:700;
+    margin-bottom:8px;
+}
+.sub-tip{
+    font-size:15px;
+    color:#c27896;
+}
+.dot-load{
+    display:flex;
+    gap:10px;
+    margin:24px 0;
+    opacity:0;
+    animation:fadeIn 1.2s ease 3.4s forwards;
+}
+.dot-load span{
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:#ffc8dd;
+    opacity:0.3;
+    animation:dotBlink 1.6s infinite;
+}
+.dot-load span:nth-child(2){animation-delay:0.25s;}
+.dot-load span:nth-child(3){animation-delay:0.5s;}
+.enter-btn{
+    padding:14px 46px;
+    border:1px solid #f0b8cc;
+    border-radius:999px;
+    background:#fff;
+    color:#b05780;
+    font-size:16px;
+    cursor:pointer;
+    opacity:0;
+    animation:fadeIn 1.2s ease 4.4s forwards;
+}
+.enter-btn:hover{
+    background:#ffe6ef;
+}
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(14px);}
+    to{opacity:1;transform:translateY(0);}
+}
+@keyframes dotBlink{
+    0%,100%{opacity:0.25;}
+    50%{opacity:1;}
+}
+</style>
+</head>
+<body>
+<!-- 开场动画 -->
+<div class="splash" id="splash">
+    <div class="splash-top-text">A LITTLE MAGIC FOR YOU</div>
+    <div class="wing-box">
+        <span class="wing-icon">🪽</span>
+        <span class="heart-mid">♡</span>
+        <span class="wing-icon">🪽</span>
+    </div>
+    <div class="name-wrap">
+        <div class="shop-name">包子电竞</div>
+        <div class="sub-tip">快乐正在向你靠近…</div>
+    </div>
+    <div class="dot-load">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+    <button class="enter-btn" id="enterBtn">快速进入</button>
+</div>
+
+<!-- 导航 -->
+<div class="top-nav">
+    <div class="nav-logo">包子CLUB</div>
+    <div class="nav-menu">
+        <a href="./index.html " class="active">首页</a >
+        <a href="menu.html">三角洲</a >
+        <a href="gift.html">礼物区</a >
+        <a href="player.html">陪玩专区</a >
+        <a href="./notice.html ">陪玩下单须知</a >
+        <a href="#">好评展示</a >
+    </div>
+</div>
+
+<!-- 轮播 -->
+<div class="banner-section"> 
+    <div class="banner-container">
+        <div class="banner-track" id="track">
+            <div class="banner-item"><img src="bao1.png"></div>
+            <div class="banner-item"><img src="bao2.png"></div>
+            <div class="banner-item"><img src="bao3.png"></div>
+        </div>
+        <div class="banner-dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </div>
+</div>
+
+<!-- 功能按钮 -->
+<div class="action-buttons">
+    <div class="action-btn" onclick="openModal('wx')">
+        <div class="icon">🛎️</div>
+        <p>联系客服</p >
+    </div>
+    <div class="action-btn" onclick="openModal('kook')">
+        <div class="icon">📋</div>
+        <p>KOOK下单</p >
+    </div>
+    <div class="action-btn" onclick="location.href='menu.html'">
+        <div class="icon">💌</div>
+        <p>挑选菜单</p >
+    </div>
+</div>
+
+<!-- 热门商品 -->
+<div class="hot-section">
+    <div class="hot-title">
+        <span class="wing">🪽</span>
+        热门推荐
+        <span class="wing">🪽</span>
+    </div>
+    <div class="hot-grid">
+        <div class="hot-card">
+            <img src="hot1.png">
+            <div class="info">
+                <h4>体验单1488w</h4>
+                <p>168元保底1488w</p >
+                <div class="hot-buttons">
+                    <button class="btn-detail" onclick="openDetail('p1')">查看详情</button>
+                    <button class="btn-cart" onclick="addCart('体验单1488w',168)">加入购物车</button>
+                </div>
+            </div>
+        </div>
+        <div class="hot-card">
+            <img src="hot2.png">
+            <div class="info">
+                <h4>体验单788w</h4>
+                <p>108元保底788w</p >
+                <div class="hot-buttons">
+                    <button class="btn-detail" onclick="openDetail('p2')">查看详情</button>
+                    <button class="btn-cart" onclick="addCart('体验单788w',108)">加入购物车</button>
+                </div>
+            </div>
+        </div>
+        <div class="hot-card">
+            <img src="hot3.png">
+            <div class="info">
+                <h4>体验单2288w</h4>
+                <p>268元保底2288w</p >
+                <div class="hot-buttons">
+                    <button class="btn-detail" onclick="openDetail('p3')">查看详情</button>
+                    <button class="btn-cart" onclick="addCart('体验单2288w',268)">加入购物车</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 购物车按钮+侧边栏 -->
+<div class="cart-toggle" id="cartToggle">🛒 购物车</div>
+<div class="cart-wrap" id="cartWrap">
+    <h3>我的购物车</h3>
+    <div id="cartList"></div>
+    <div class="cart-total">合计：<span id="totalPrice">0</span> 元</div>
+    <button class="cart-pay-btn" id="payBtn">确认支付</button>
+</div>
+
+<!-- 详情弹窗 -->
+<div class="mask" id="maskDetail">
+    <div class="modal">
+        <h3 id="detailTitle"></h3>
+        <p id="detailText"></p >
+        <div class="close" onclick="closeAll()">关闭</div>
+    </div>
+</div>
+
+<!-- 客服、kook、支付二维码弹窗 -->
+<div class="mask" id="maskWx">
+    <div class="modal">
+        <h3>微信客服</h3>
+        <p>微信客服下单咨询</p >
+        <p>微信号：leek-10</p >
+        <img src="kefu.jpg" alt="微信客服二维码">
+        <div class="close" onclick="closeAll()">关闭</div>
+    </div>
+</div>
+<div class="mask" id="maskKook">
+    <div class="modal">
+        <h3>KOOK下单</h3>
+        <button class="btn" onclick="showKookImg()">KOOK二维码</button>
+        <button class="btn" onclick="showKookLink()">KOOK链接</button>
+        <div class="close" onclick="closeAll()">关闭</div>
+    </div>
+</div>
+<div class="mask" id="maskKookImg">
+    <div class="modal">
+        <h3>KOOK二维码</h3>
+        <img src="kook1.jpg" alt="kook二维码">
+        <div class="close" onclick="closeAll()">关闭</div>
+    </div>
+</div>
+<div class="mask" id="maskKookLink">
+    <div class="modal">
+        <h3>KOOK链接</h3>
+        <p style="word-break:break-all;">https://kook.vip/t1Z94o</p >
+        <p style="margin-top:10px;">ID：61998997</p >
+        <div class="close" onclick="closeAll()">关闭</div>
+    </div>
+</div>
+<div class="mask" id="maskPaySelect">
+    <div class="modal">
+        <h3>选择支付方式</h3>
+        <button class="btn" onclick="showPayQr('weixin')">微信支付</button>
+        <button class="btn" onclick="showPayQr('zhifubao')">支付宝支付</button>
+        <div class="close" onclick="closeAll()">关闭</div>
+    </div>
+</div>
+<div class="mask" id="maskPayQr">
+    <div class="modal">
+        <h3 id="payQrTitle"></h3>
+        <img id="payQrImg" src="" alt="支付码">
+        <div class="btn" id="copyOrderBtn">复制订单内容</div>
+        <p class="copy-tip">支付后请将复制内容以及支付截图发给客服进行派单。</p >
+        <div class="close" onclick="closeAll()">关闭</div>
+    </div>
+</div>
+
+<script>
+// 开场动画
+const splash = document.getElementById('splash');
+const enterBtn = document.getElementById('enterBtn');
+function enterHome(){splash.classList.add('hidden');}
+enterBtn.addEventListener('click', enterHome);
+if (!sessionStorage.getItem('hasEntered')) {
+    sessionStorage.setItem('hasEntered', 'true');
+    setTimeout(enterHome, 6000);
+} else {
+    splash.classList.add('hidden');
+}
+
+// 轮播
+let cur = 0;
+const track = document.getElementById('track');
+const dots = document.querySelectorAll('.dot');
+function slide(){
+    cur = cur >= 2 ? 0 : cur + 1;
+    track.style.transform = `translateX(-${cur * 33.3333}%)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === cur));
+}
+setInterval(slide, 4000);
+
+// 购物车
+let cart = [];
+const cartWrap = document.getElementById('cartWrap');
+const cartToggle = document.getElementById('cartToggle');
+const cartListEl = document.getElementById('cartList');
+const totalPriceEl = document.getElementById('totalPrice');
+const payBtn = document.getElementById('payBtn');
+
+cartToggle.onclick = ()=>{
+    cartWrap.classList.toggle('open');
+}
+
+function renderCart(){
+    let total = 0;
+    cartListEl.innerHTML = "";
+    cart.forEach((item,idx)=>{
+        const div = document.createElement('div');
+        div.className = "cart-item";
+        div.innerHTML = `
+            <div>${item.name} ×${item.count}</div>
+            <div class="cart-ctrl">
+                <button onclick="cartMinus(${idx})">-</button>
+                <span>${item.count}</span>
+                <button onclick="cartPlus(${idx})">+</button>
+                <button onclick="cartDel(${idx})">×</button>
+            </div>
+        `
+        cartListEl.appendChild(div);
+        total += item.price * item.count;
+    })
+    totalPriceEl.innerText = total;
+}
+
+function addCart(name,price){
+    const exist = cart.find(i=>i.name === name);
+    if(exist){exist.count +=1;}
+    else {cart.push({name,price,count:1});}
+    renderCart();
+}
+function cartPlus(idx){cart[idx].count +=1;renderCart();}
+function cartMinus(idx){
+    if(cart[idx].count>1) cart[idx].count -=1;
+    else cart.splice(idx,1);
+    renderCart();
+}
+function cartDel(idx){cart.splice(idx,1);renderCart();}
+// 详情弹窗
+function openDetail(type){
+    let title,text;
+    if(type==='p1'){
+        title="体验单1488w";
+        text="体验单168元保底1488w，每人限购一次，第二次及以后递增十元。";
+    }else if(type==='p2'){
+        title="体验单788w";
+        text="108元保底788w，每人限购一次，第二次及以后递增十元。";
+    }else if(type==='p3'){
+        title="体验单2288w";
+        text="体验单268元保底2288w，每人限购一次，第二次及以后递增十元。";
+    }
+    document.getElementById('detailTitle').innerText = title;
+    document.getElementById('detailText').innerText = text;
+    document.getElementById('maskDetail').style.display = "flex";
+}
+
+// 支付
+payBtn.onclick = ()=>{
+    if(cart.length === 0){alert("购物车是空的！");return;}
+    document.getElementById('maskPaySelect').style.display = "flex";
+}
+function showPayQr(type){
+    closeAll();
+    const titleEl = document.getElementById('payQrTitle');
+    const imgEl = document.getElementById('payQrImg');
+    if(type==='weixin'){
+        titleEl.innerText="微信支付";
+        imgEl.src="weixin.jpg";
+    }else{
+        titleEl.innerText="支付宝支付";
+        imgEl.src="zhifubao.jpg";
+    }
+    document.getElementById('maskPayQr').style.display = "flex";
+    //复制订单
+    document.getElementById('copyOrderBtn').onclick = ()=>{
+        let str = "";
+        cart.forEach(i=>str += `${i.name} ×${i.count}，`);
+        str += `合计：${document.getElementById('totalPrice').innerText}元`;
+        navigator.clipboard.writeText(str);
+        alert("订单内容已复制！");
+    }
+}
+
+// 弹窗工具
+function openModal(type) {
+    closeAll();
+    if(type === 'wx') document.getElementById('maskWx').style.display = 'flex';
+    if(type === 'kook') document.getElementById('maskKook').style.display = 'flex';
+}
+function showKookImg(){closeAll();document.getElementById('maskKookImg').style.display='flex';}
+function showKookLink(){closeAll();document.getElementById('maskKookLink').style.display='flex';}
+function closeAll(){
+    document.querySelectorAll('.mask').forEach(m=>m.style.display='none');
+}
+</script>
+</body>
+</html>

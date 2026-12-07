@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>陪玩选购 | 包子电竞</title>
+<style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    background-color: #ffe6ef;
+    font-family: system-ui, sans-serif;
+}
+
+/* 顶部导航 */
+.top-nav{
+    background: linear-gradient(180deg,#ffd1e4,#ffc2dd);
+    border-bottom: 1px solid #ffadd2;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+}
+.nav-left{
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+.nav-logo{
+    color: #d870a0;
+    font-weight: bold;
+    font-size: 18px;
+}
+.nav-menu a{
+    color: #994470;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 999px;
+}
+.nav-menu a.active{
+    background: #ffb6d8;
+    color: #fff;
+}
+
+/* 卡片容器，自动多列 */
+.container{
+    width: min(88vw, 1200px);
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* 陪玩卡片 */
+.player-card{
+    background: linear-gradient(#ffffff, #ffeef6);
+    border: 1px solid #ffc8dd;
+    border-radius: 20px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+.avatar{
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 16px;
+}
+.name{
+    font-size: 16px;
+    font-weight: bold;
+    color: #773355;
+}
+.price{
+    color: #dd6688;
+    font-size: 14px;
+}
+.tag-group{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+}
+.tag{
+    background: #ffd8ea;
+    color: #994470;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+}
+
+/* 音频外层固定盒子，对齐核心 */
+.audio-wrap{
+    width: 100%;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    margin: 6px 0;
+}
+audio{
+    width: 100%;
+    display: block;
+}
+audio::-webkit-media-controls-enclosure{
+    width: 100%;
+}
+
+/* 加入购物车按钮 */
+.add-btn{
+    margin-top: auto;
+    background: #ff99c8;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.add-btn:hover{
+    background: #ff7fb8;
+}
+
+/* 右下角购物车悬浮按钮 */
+.cart-float{
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: #ff7fb8;
+    color: white;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    z-index:98;
+    cursor:pointer;
+}
+.cart-badge{
+    position:absolute;
+    top:-4px;
+    right:-4px;
+    background:#ff3366;
+    font-size:12px;
+    padding:2px 6px;
+    border-radius:999px;
+}
+
+/* 遮罩 */
+.cart-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.35);
+    z-index:99;
+    display:none;
+}
+/* 右侧滑出购物车面板 */
+.cart-panel{
+    position:fixed;
+    top:0;
+    right:0;
+    width: min(360px, 90vw);
+    height:100vh;
+    background:#fff;
+    z-index:100;
+    transform: translateX(100%);
+    transition: transform 0.25s ease;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+}
+.cart-panel.open{
+    transform: translateX(0);
+}
+.cart-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:16px;
+}
+.cart-head h3{
+    color:#773355;
+}
+.cart-close{
+    border:none;
+    background:#ffe6ef;
+    width:32px;height:32px;
+    border-radius:50%;
+    cursor:pointer;
+    color:#773355;
+}
+.cart-list-wrap{
+    flex:1;
+    overflow-y:auto;
+}
+.cart-item-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px 0;
+    border-bottom:1px solid #ffe6ef;
+}
+.item-name{
+    flex:1;
+    color:#773355;
+}
+.item-price{
+    color:#dd6688;
+    margin:0 8px;
+}
+.count-group{
+    display:flex;
+    gap:6px;
+    align-items:center;
+}
+.count-btn{
+    width:26px;height:26px;
+    border:none;
+    border-radius:6px;
+    background:#ffd8ea;
+    color:#773355;
+    cursor:pointer;
+}
+.cart-footer{
+    padding-top:16px;
+    border-top:1px solid #ffe6ef;
+}
+.cart-total{
+    font-weight:bold;
+    color:#dd6688;
+    margin-bottom:12px;
+}
+.cart-btn-group{
+    display:flex;
+    gap:10px;
+}
+.cart-btn-group button{
+    flex:1;
+    padding:10px;
+    border:none;
+    border-radius:999px;
+    cursor:pointer;
+}
+.btn-clear{
+    background:#ffd1e4;
+    color:#994470;
+}
+.btn-pay{
+    background:#ff99c8;
+    color:white;
+}
+
+/* 支付、复制弹窗（保持原样） */
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.4);
+    align-items:center;
+    justify-content:center;
+    z-index:101;
+}
+.modal.show{
+    display:flex;
+}
+.modal-box{
+    background:white;
+    width:90%;
+    max-width:380px;
+    padding:20px;
+    border-radius:20px;
+    max-height:80vh;
+    overflow-y:auto;
+}
+.pay-method-group{
+    display:flex;
+    gap:12px;
+    margin-top:10px;
+}
+.pay-method-btn{
+    flex:1;
+    padding:14px 8px;
+    border:1px solid #ffc8dd;
+    border-radius:16px;
+    background:#fff5fa;
+    color:#994470;
+    cursor:pointer;
+    font-size:15px;
+}
+.pay-method-btn.active{
+    background:#ff99c8;
+    color:white;
+    border-color:#ff7fb8;
+}
+.pay-img{
+    width:100%;
+    border-radius:16px;
+    margin-top:12px;
+    display:none;
+}
+.pay-img.show{
+    display:block;
+}
+.success-btn{
+    width:100%;
+    margin-top:14px;
+    padding:12px;
+    border:none;
+    border-radius:999px;
+    background:#ff99c8;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+.copy-box{
+    background:#fff5fa;
+    border:1px solid #ffc8dd;
+    border-radius:14px;
+    padding:14px;
+    margin-top:12px;
+    font-size:14px;
+    line-height:1.6;
+    color:#773355;
+    word-break:break-all;
+}
+.copy-btn{
+    width:100%;
+    margin-top:12px;
+    padding:10px;
+    border:none;
+    border-radius:999px;
+    background:#ff99c8;
+    color:white;
+    cursor:pointer;
+}
+.close-btn{
+    width:100%;
+    margin-top:10px;
+    padding:10px;
+    border:none;
+    border-radius:999px;
+    background:#eee;
+    color:#666;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+<div class="top-nav">
+    <div class="nav-logo">包子电竞</div>
+    <div class="nav-menu">
+        <a href=" ">首页</a >
+        <a href="menu.html">三角洲</a >
+        <a href="gift.html">礼物区</a >
+        <a href="player.html" class="active">陪玩选购</a >
+    </div>
+</div>
+
+<div class="container">
+    <!-- 小秋 -->
+    <div class="player-card">
+        <img class="avatar" src="qiu1.jpg" alt="秋秋">
+        <div class="name">小秋</div>
+        <div class="price">88元/小时</div>
+        <div class="tag-group">
+            <span class="tag">女</span>
+            <span class="tag">疾风、麦晓雯、银翼</span>
+            <span class="tag">绝密</span>
+        </div>
+        <div class="audio-wrap">
+            <audio controls src="qiu.mp3">
+        </div>
+        <button class="add-btn" onclick="addCart('小秋 x1h',88)">加入购物车</button>
+    </div>
+
+    <!-- 蛋蛋 -->
+    <div class="player-card">
+        <img class="avatar" src="dan1.jpg" alt="蛋蛋">
+        <div class="name">蛋蛋</div>
+        <div class="price">88元/小时</div>
+        <div class="tag-group">
+            <span class="tag">男</span>
+            <span class="tag">疾风、露娜、威龙</span>
+            <span class="tag">绝密</span>
+        </div>
+        <div class="audio-wrap">
+            <audio controls src="dan1.mp3">
+        </div>
+        <button class="add-btn" onclick="addCart('蛋蛋 x1h',88)">加入购物车</button>
+    </div>
+
+    <!-- 橙子 -->
+    <div class="player-card">
+        <img class="avatar" src="cheng.jpg" alt="橙子">
+        <div class="name">橙子</div>
+        <div class="price">88元/小时</div>
+        <div class="tag-group">
+            <span class="tag">男</span>
+            <span class="tag">露娜</span>
+            <span class="tag">绝密</span>
+        </div>
+        <div class="audio-wrap">
+            <audio controls src="cheng.mp3">
+        </div>
+        <button class="add-btn" onclick="addCart('橙子 x1h',88)">加入购物车</button>
+    </div>
+
+    <!-- 包子 -->
+    <div class="player-card">
+        <img class="avatar" src="baozi.jpg" alt="包子">
+        <div class="name">包子</div>
+        <div class="price">88元/小时</div>
+        <div class="tag-group">
+            <span class="tag">女</span>
+            <span class="tag">疾风、麦晓雯、蛊</span>
+            <span class="tag">绝密</span>
+        </div>
+        <div class="audio-wrap">
+            <audio controls src="baozi.mp3">
+        </div>
+        <button class="add-btn" onclick="addCart('包子 x1h',88)">加入购物车</button>
+    </div>
+
+    <!-- 凡曦 -->
+    <div class="player-card">
+        <img class="avatar" src="fanxi.jpg" alt="凡曦">
+        <div class="name">凡曦</div>
+        <div class="price">78元/小时</div>
+        <div class="tag-group">
+            <span class="tag">男</span>
+            <span class="tag">露娜、红狼、威龙</span>
+            <span class="tag">机密</span>
+        </div>
+        <div class="audio-wrap">
+            <audio controls src="fanxi.mp3">
+        </div>
+        <button class="add-btn" onclick="addCart('凡曦 x1h',78)">加入购物车</button>
+    </div>
+
+    <!-- 龙王 -->
+    <div class="player-card">
+        <img class="avatar" src="long.jpg" alt="龙王">
+        <div class="name">龙王</div>
+        <div class="price">128元/小时</div>
+        <div class="tag-group">
+            <span class="tag">男</span>
+            <span class="tag">露娜、红狼、威龙</span>
+            <span class="tag">绝密</span>
+        </div>
+        <div class="audio-wrap">
+            <audio controls src="long.mp3">
+        </div>
+        <button class="add-btn" onclick="addCart('龙王 x1h',128)">加入购物车</button>
+    </div>
+
+    <!-- 樱花 -->
+    <div class="player-card">
+        <img class="avatar" src="hua.jpg" alt="樱花">
+        <div class="name">樱花</div>
+        <div class="price">128元/小时</div>
+        <div class="tag-group">
+            <span class="tag">男</span>
+            <span class="tag">露娜、威龙</span>
+            <span class="tag">绝密</span>
+        </div>
+        <div class="audio-wrap">
+            <audio controls src="hua.mp3">
+        </div>
+        <button class="add-btn" onclick="addCart('樱花 x1h',128)">加入购物车</button>
+    </div>
+    <!-- 雪球 -->
+    <div class="player-card">
+        <img class="avatar" src="xue.jpg" alt="雪球">
+        <div class="name">雪球</div>
+        <div class="price">128元/小时</div>
+        <div class="tag-group">
+            <span class="tag">男</span>
+            <span class="tag">露娜、威龙</span>
+            <span class="tag">绝密</span>
+        </div>
+        <div class="audio-wrap">
+            <audio controls src="xue.mp3">
+        </div>
+        <button class="add-btn" onclick="addCart('雪球 x1h',128)">加入购物车</button>
+    </div>
+</div>
+
+<!-- 悬浮购物车按钮 -->
+<div class="cart-float" onclick="openCart()">
+    🛒
+    <span class="cart-badge" id="cartNum">0</span>
+</div>
+
+<!-- 右侧滑出购物车 -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-panel" id="cartPanel">
+    <div class="cart-head">
+        <h3>购物车</h3>
+        <button class="cart-close" onclick="closeCart()">×</button>
+    </div>
+    <div class="cart-list-wrap" id="cartList"></div>
+    <div class="cart-footer">
+        <div class="cart-total">合计：<span id="cartTotal">0</span> 元</div>
+        <div class="cart-btn-group">
+            <button class="btn-clear" onclick="clearCart()">清空</button>
+            <button class="btn-pay" onclick="goPay()">去支付</button>
+        </div>
+    </div>
+</div>
+
+<!-- 支付选择弹窗 -->
+<div class="modal" id="payModal">
+    <div class="modal-box">
+        <h3>选择支付方式</h3>
+        <div class="pay-method-group">
+            <button class="pay-method-btn" id="btnWeixin" onclick="choosePay('weixin')">微信支付</button>
+            <button class="pay-method-btn" id="btnAlipay" onclick="choosePay('alipay')">支付宝</button>
+        </div>
+        <img id="imgWeixin" class="pay-img" src="weixin.jpg" alt="微信收款码">
+        <img id="imgAlipay" class="pay-img" src="zhifubao.jpg" alt="支付宝收款码">
+        <button class="success-btn" onclick="showCopy()">我已支付成功</button>
+        <button class="close-btn" onclick="closePay()">关闭</button>
+    </div>
+</div>
+
+<!-- 复制文案弹窗 -->
+<div class="modal" id="copyModal">
+    <div class="modal-box">
+        <h3>下单文案</h3>
+        <div class="copy-box" id="copyBox"></div>
+        <button class="copy-btn" onclick="copyOrderText()">一键复制文案</button>
+        <button class="close-btn" onclick="closeCopy()">关闭</button>
+    </div>
+</div>
+
+<script>
+// 购物车保存格式：{name,price,count}
+function getCart(){
+    let cart = localStorage.getItem("cart");
+    return cart ? JSON.parse(cart) : [];
+}
+function saveCart(list){
+    localStorage.setItem("cart",JSON.stringify(list));
+}
+
+// 加入购物车：同名合并数量
+function addCart(name,price){
+    let list = getCart();
+    let found = list.find(i=>i.name === name);
+    if(found){
+        found.count += 1;
+    }else{
+        list.push({name,price,count:1});
+    }
+    saveCart(list);
+    updateCartBadge();
+    renderCart();
+    alert(name + " 已加入购物车");
+}
+
+// 修改数量
+function changeCount(name,delta){
+    let list = getCart();
+    let item = list.find(i=>i.name === name);
+    if(!item) return;
+    item.count += delta;
+    if(item.count <= 0){
+        list = list.filter(i=>i.name !== name);
+    }
+    saveCart(list);
+    updateCartBadge();
+    renderCart();
+}
+
+function updateCartBadge(){
+    let list = getCart();
+    let totalNum = list.reduce((s,i)=>s + i.count,0);
+    document.getElementById("cartNum").innerText = totalNum;
+}
+
+function renderCart(){
+    let list = getCart();
+    let html = "";
+    let sum = 0;
+    list.forEach(item=>{
+        sum += item.price * item.count;
+        html += `
+        <div class="cart-item-row">
+            <div class="item-name">${item.name}</div>
+            <div class="item-price">${item.price}元</div>
+            <div class="count-group">
+                <button class="count-btn" onclick="changeCount('${item.name}',-1)">-</button>
+                <span>${item.count}</span>
+                <button class="count-btn" onclick="changeCount('${item.name}',1)">+</button>
+            </div>
+        </div>`;
+    })
+    if(list.length === 0){
+        html = `<div style="color:#999;text-align:center;padding:20px 0;">购物车是空的</div>`;
+    }
+    document.getElementById("cartList").innerHTML = html;
+    document.getElementById("cartTotal").innerText = sum;
+}
+
+function openCart(){
+    renderCart();
+    document.getElementById("cartOverlay").style.display = "block";
+    document.getElementById("cartPanel").classList.add("open");
+}
+function closeCart(){
+    document.getElementById("cartOverlay").style.display = "none";
+    document.getElementById("cartPanel").classList.remove("open");
+}
+// 点遮罩关闭
+document.getElementById("cartOverlay").onclick = closeCart;
+
+function clearCart(){
+    saveCart([]);
+    updateCartBadge();
+    renderCart();
+}
+
+function goPay(){
+    let list = getCart();
+    if(list.length === 0){
+        alert("购物车是空的");
+        return;
+    }
+    closeCart();
+    document.getElementById("payModal").classList.add("show");
+}
+
+function choosePay(type){
+    document.getElementById("btnWeixin").classList.remove("active");
+    document.getElementById("btnAlipay").classList.remove("active");
+    document.getElementById("imgWeixin").classList.remove("show");
+    document.getElementById("imgAlipay").classList.remove("show");
+    if(type === "weixin"){
+        document.getElementById("btnWeixin").classList.add("active");
+        document.getElementById("imgWeixin").classList.add("show");
+    }else{
+        document.getElementById("btnAlipay").classList.add("active");
+        document.getElementById("imgAlipay").classList.add("show");
+    }
+}
+
+function showCopy(){
+    let list = getCart();
+    let sum = 0;
+    let descArr = [];
+    list.forEach(item=>{
+        sum += item.price * item.count;
+        descArr.push(`${item.name} ×${item.count}`);
+    });
+    let desc = descArr.join("、");
+    let text = `下单 ${desc}，共计 ${sum} 元`;
+    document.getElementById("copyBox").innerText = text;
+    document.getElementById("payModal").classList.remove("show");
+    document.getElementById("copyModal").classList.add("show");
+}
+
+function copyOrderText(){
+    let text = document.getElementById("copyBox").innerText;
+    navigator.clipboard.writeText(text).then(()=>{
+        alert("文案已复制：\n"+text);
+    }).catch(()=>{
+        alert("复制失败，请手动复制：\n"+text);
+    })
+}
+
+function closePay(){
+    document.getElementById("payModal").classList.remove("show");
+}
+function closeCopy(){
+    document.getElementById("copyModal").classList.remove("show");
+}
+
+// 空白关闭支付/复制弹窗
+document.getElementById("payModal").onclick = function(e){
+    if(e.target === this) this.classList.remove("show");
+}
+document.getElementById("copyModal").onclick = function(e){
+    if(e.target === this) this.classList.remove("show");
+}
+
+updateCartBadge();
+renderCart();
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>菜单合集 | 包子电竞</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    background-color:#ffe6ef;
+    font-family:system-ui,sans-serif;
+}
+.top-nav{
+    background:linear-gradient(180deg,#ffd1e4,#ffc2dd);
+    border-bottom:1px solid #ffadd2;
+    padding:0 24px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.nav-logo{
+    color:#d870a0;
+    font-size:20px;
+    font-weight:700;
+    letter-spacing:1px;
+    margin-right:32px;
+}
+.nav-menu{
+    display:flex;
+    gap:16px;
+}
+.nav-menu a{
+    color:#7a4460;
+    text-decoration:none;
+    font-size:19px;
+    padding:13px 24px;
+    border-radius:999px;
+    transition:0.2s;
+}
+.nav-menu a:hover,
+.nav-menu a.active{
+    background:#f488b4;
+    color:#fff;
+}
+.wrap{
+    width:min(86vw,1000px);
+    margin:40px auto;
+    text-align:center;
+}
+.page-title{
+    color:#b05780;
+    font-size:22px;
+    margin-bottom:24px;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+.menu-card{
+    background:linear-gradient(180deg,#fff7fb,#ffe6f2);
+    border:1px solid #ffb8dc;
+    border-radius:22px;
+    padding:30px 16px;
+    cursor:pointer;
+    transition:0.25s;
+}
+.menu-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 22px #ff9ed177;
+}
+.menu-card .icon{
+    font-size:36px;
+    margin-bottom:10px;
+}
+.menu-card h4{
+    color:#7a4460;
+    font-size:18px;
+}
+.menu-card p{
+    color:#a65f7f;
+    font-size:13px;
+    margin-top:6px;
+}
+.tip-text{
+    margin-top:30px;
+    color:#c27896;
+    font-size:14px;
+}
+</style>
+</head>
+<body>
+<div class="top-nav">
+    <div class="nav-logo">包子CLUB</div>
+    <div class="nav-menu">
+        <a href=" ">首页</a >
+        <a href="menu.html" class="active">菜单合集</a >
+        <a href="gift.html">礼物区</a >
+        <a href="player.html">陪玩专区</a >
+        <a href="./notice.html">陪玩下单须知</a >
+        <a href="#">好评展示</a >
+    </div>
+</div>
+<div class="wrap">
+    <h2 class="page-title">菜单合集</h2>
+    <div class="grid">
+        <div class="menu-card" onclick="location.href='tiyan.html'">
+            <div class="icon">🎯</div>
+            <h4>体验单</h4>
+            <p>点击进入体验单套餐</p >
+        </div>
+        <div class="menu-card">
+            <div class="icon">💎</div>
+            <h4>保底单</h4>
+            <p>后续上架保底套餐</p >
+        </div>
+        <div class="menu-card">
+            <div class="icon">🎪</div>
+            <h4>趣味单</h4>
+            <p>后续上架趣味套餐</p >
+        </div>
+    </div>
+    <div class="tip-text">✨ 开心游戏，快乐陪伴 ✨</div>
+</div>
+</body>
+</html>
