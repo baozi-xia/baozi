@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <title>包子电竞</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="baozi.jpg">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{
@@ -159,7 +161,9 @@ body{
 .wing{
     font-size:24px;
     color:#f09ed1;
+    display:inline-block;
 }
+.wing:last-child{transform:scaleX(-1);}
 .hot-grid{
     display:grid;
     grid-template-columns:repeat(3,1fr);
@@ -346,125 +350,196 @@ body{
     position:fixed;
     inset:0;
     z-index:9999;
-    background:linear-gradient(180deg,#ffe6ef,#ffdceb);
+    background:radial-gradient(120% 120% at 50% 28%,#fff5fa 0%,#ffe6ef 46%,#ffd3e6 100%);
     display:flex;
     flex-direction:column;
     align-items:center;
     justify-content:center;
+    overflow:hidden;
     transition:opacity 1s ease,visibility 1s ease;
 }
 .splash.hidden{
     opacity:0;
     visibility:hidden;
 }
-.splash-top-text{
-    font-size:17px;
-    color:#b07088;
-    letter-spacing:4px;
+/* 漂浮星光粒子 */
+.sparkles{position:absolute;inset:0;pointer-events:none;}
+.sparkles i{
+    position:absolute;
+    display:block;
+    border-radius:50%;
+    background:radial-gradient(circle,#fff 0%,#ffd0e6 42%,rgba(255,208,230,0) 72%);
     opacity:0;
-    animation:fadeIn 1.4s ease 0.6s forwards;
+    animation:floatUp linear infinite;
+}
+.sparkles i:nth-child(1){width:12px;height:12px;left:8%;animation-duration:11s;animation-delay:0s;}
+.sparkles i:nth-child(2){width:6px;height:6px;left:18%;animation-duration:8s;animation-delay:1.5s;}
+.sparkles i:nth-child(3){width:16px;height:16px;left:28%;animation-duration:13s;animation-delay:3s;}
+.sparkles i:nth-child(4){width:8px;height:8px;left:38%;animation-duration:9s;animation-delay:0.8s;}
+.sparkles i:nth-child(5){width:10px;height:10px;left:47%;animation-duration:12s;animation-delay:2.2s;}
+.sparkles i:nth-child(6){width:5px;height:5px;left:56%;animation-duration:7s;animation-delay:4s;}
+.sparkles i:nth-child(7){width:14px;height:14px;left:65%;animation-duration:10s;animation-delay:1s;}
+.sparkles i:nth-child(8){width:7px;height:7px;left:74%;animation-duration:8.5s;animation-delay:2.8s;}
+.sparkles i:nth-child(9){width:11px;height:11px;left:83%;animation-duration:12s;animation-delay:0.3s;}
+.sparkles i:nth-child(10){width:6px;height:6px;left:91%;animation-duration:9.5s;animation-delay:3.6s;}
+.sparkles i:nth-child(11){width:9px;height:9px;left:4%;animation-duration:14s;animation-delay:5s;}
+.sparkles i:nth-child(12){width:5px;height:5px;left:96%;animation-duration:8s;animation-delay:2s;}
+@keyframes floatUp{
+    0%{transform:translateY(0) scale(.5);opacity:0;}
+    18%{opacity:.9;}
+    82%{opacity:.65;}
+    100%{transform:translateY(-108vh) scale(1.15);opacity:0;}
+}
+.splash-top-text{
+    font-size:14px;
+    color:#c2859d;
+    letter-spacing:8px;
+    opacity:0;
+    animation:letterIn 1.4s ease 0.3s forwards;
 }
 .wing-box{
-    margin:36px 0;
+    margin:28px 0 22px;
     opacity:0;
-    animation:fadeIn 1.4s ease 1.4s forwards;
+    animation:popIn 1s cubic-bezier(.18,.89,.32,1.28) 1s forwards;
 }
-.wing-icon{
-    font-size:86px;
-    color:#f8c8d8;
-}
-.heart-mid{
-    font-size:22px;
-    color:#ff97bb;
-    margin:0 10px;
-}
+.wing-svg{animation:breathe 3s ease-in-out infinite;}
 .name-wrap{
     text-align:center;
     opacity:0;
-    animation:fadeIn 1.4s ease 2.4s forwards;
+    animation:riseIn 1.2s ease 1.8s forwards;
 }
 .shop-name{
-    font-size:42px;
+    font-size:46px;
     color:#b05780;
     font-weight:700;
-    margin-bottom:8px;
+    margin-bottom:10px;
+    letter-spacing:4px;
+    animation:glow 3s ease-in-out infinite;
 }
 .sub-tip{
-    font-size:15px;
+    font-size:14px;
     color:#c27896;
+    letter-spacing:2px;
 }
-.dot-load{
-    display:flex;
-    gap:10px;
-    margin:24px 0;
+.load-wrap{
+    width:200px;
+    margin-top:26px;
     opacity:0;
-    animation:fadeIn 1.2s ease 3.4s forwards;
+    animation:riseIn 1s ease 2.6s forwards;
 }
-.dot-load span{
-    width:9px;
-    height:9px;
-    border-radius:50%;
-    background:#ffc8dd;
-    opacity:0.3;
-    animation:dotBlink 1.6s infinite;
+.load-bar{
+    height:5px;
+    border-radius:99px;
+    background:#ffd9e8;
+    overflow:hidden;
 }
-.dot-load span:nth-child(2){animation-delay:0.25s;}
-.dot-load span:nth-child(3){animation-delay:0.5s;}
+.load-bar::after{
+    content:"";
+    display:block;
+    height:100%;
+    width:0;
+    border-radius:99px;
+    background:linear-gradient(90deg,#ffb3d1,#f488b4);
+    animation:loadFill 3.4s linear 2.6s forwards;
+}
+.load-text{text-align:center;font-size:12px;color:#c99aae;margin-top:9px;letter-spacing:2px;}
+.enter-wrap{
+    margin-top:26px;
+    opacity:0;
+    animation:riseIn 1s ease 3.4s forwards;
+}
 .enter-btn{
-    padding:14px 46px;
-    border:1px solid #f0b8cc;
+    padding:13px 48px;
+    border:1px solid #f6bcd2;
     border-radius:999px;
     background:#fff;
     color:#b05780;
     font-size:16px;
+    font-weight:700;
+    letter-spacing:2px;
     cursor:pointer;
-    opacity:0;
-    animation:fadeIn 1.2s ease 4.4s forwards;
+    animation:btnGlow 2.4s ease-in-out infinite;
+    transition:transform .2s,box-shadow .2s;
 }
 .enter-btn:hover{
-    background:#ffe6ef;
+    transform:translateY(-2px);
+    box-shadow:0 8px 22px rgba(244,136,180,.45);
 }
-@keyframes fadeIn{
-    from{opacity:0;transform:translateY(14px);}
+@keyframes letterIn{
+    from{opacity:0;letter-spacing:20px;transform:translateY(8px);}
+    to{opacity:1;letter-spacing:8px;transform:translateY(0);}
+}
+@keyframes riseIn{
+    from{opacity:0;transform:translateY(18px);}
     to{opacity:1;transform:translateY(0);}
 }
-@keyframes dotBlink{
-    0%,100%{opacity:0.25;}
-    50%{opacity:1;}
+@keyframes popIn{
+    from{opacity:0;transform:scale(.55) rotate(-8deg);}
+    to{opacity:1;transform:scale(1) rotate(0);}
+}
+@keyframes breathe{
+    0%,100%{transform:scale(1);filter:drop-shadow(0 0 5px rgba(255,150,190,.45));}
+    50%{transform:scale(1.06);filter:drop-shadow(0 0 16px rgba(255,120,175,.85));}
+}
+@keyframes glow{
+    0%,100%{text-shadow:0 2px 10px rgba(255,140,185,.25);}
+    50%{text-shadow:0 2px 22px rgba(255,120,175,.6),0 0 8px rgba(255,255,255,.9);}
+}
+@keyframes loadFill{
+    from{width:0;}
+    to{width:100%;}
+}
+@keyframes btnGlow{
+    0%,100%{box-shadow:0 0 0 rgba(255,150,190,0);}
+    50%{box-shadow:0 0 20px rgba(255,150,190,.6);}
 }
 </style>
+    <link rel="stylesheet" href="enhance.css">
 </head>
 <body>
 <!-- 开场动画 -->
 <div class="splash" id="splash">
+    <div class="sparkles">
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
     <div class="splash-top-text">A LITTLE MAGIC FOR YOU</div>
     <div class="wing-box">
-        <span class="wing-icon">🪽</span>
-        <span class="heart-mid">♡</span>
-        <span class="wing-icon">🪽</span>
+        <svg class="wing-svg" width="170" height="90" viewBox="0 0 150 80" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="wingGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffe0ee"/>
+                    <stop offset="100%" stop-color="#ffb0d0"/>
+                </linearGradient>
+            </defs>
+            <path d="M68 40 C 56 20, 28 16, 12 32 C 22 31, 29 35, 33 41 C 23 39, 15 44, 13 54 C 25 47, 37 48, 47 55 C 41 56, 37 60, 36 66 C 51 57, 62 54, 68 50 Z" fill="url(#wingGrad)"/>
+            <path d="M82 40 C 94 20, 122 16, 138 32 C 128 31, 121 35, 117 41 C 127 39, 135 44, 137 54 C 125 47, 113 48, 103 55 C 109 56, 113 60, 114 66 C 99 57, 88 54, 82 50 Z" fill="url(#wingGrad)"/>
+            <path d="M75 52 C 68 45, 62 41, 62 36 C 62 32, 65 30, 69 30 C 72 30, 74 32, 75 34 C 76 32, 78 30, 81 30 C 85 30, 88 32, 88 36 C 88 41, 82 45, 75 52 Z" fill="#ff8fb8"/>
+        </svg>
     </div>
     <div class="name-wrap">
         <div class="shop-name">包子电竞</div>
         <div class="sub-tip">快乐正在向你靠近…</div>
     </div>
-    <div class="dot-load">
-        <span></span>
-        <span></span>
-        <span></span>
+    <div class="load-wrap">
+        <div class="load-bar"></div>
+        <div class="load-text">正在为你准备快乐  Load...</div>
     </div>
-    <button class="enter-btn" id="enterBtn">快速进入</button>
+    <div class="enter-wrap">
+        <button class="enter-btn" id="enterBtn">快速进入</button>
+    </div>
 </div>
 
 <!-- 导航 -->
 <div class="top-nav">
     <div class="nav-logo">包子CLUB</div>
     <div class="nav-menu">
-        <a href="./index.html " class="active">首页</a >
-        <a href="menu.html">三角洲</a >
-        <a href="gift.html">礼物区</a >
-        <a href="player.html">陪玩专区</a >
-        <a href="./notice.html ">陪玩下单须知</a >
-        <a href="#">好评展示</a >
+        <a href="index.html" class="active">首页</a>
+        <a href="menu.html">三角洲</a>
+        <a href="gift.html">礼物区</a>
+        <a href="player.html">陪玩专区</a>
+        <a href="notice.html">陪玩下单须知</a>
+        <a href="quanyi.html">老板权益</a>
     </div>
 </div>
 
@@ -509,35 +584,35 @@ body{
     </div>
     <div class="hot-grid">
         <div class="hot-card">
-            <img src="hot1.png">
+            <img src="ti168.jpg">
             <div class="info">
-                <h4>体验单1488w</h4>
-                <p>168元保底1488w</p >
+                <h4>绝密1488w体验单</h4>
+                <p>168保底1488w，每次回购价格增加十元</p >
                 <div class="hot-buttons">
                     <button class="btn-detail" onclick="openDetail('p1')">查看详情</button>
-                    <button class="btn-cart" onclick="addCart('体验单1488w',168)">加入购物车</button>
+                    <button class="btn-cart" onclick="addCart('绝密1488w体验单',168)">加入购物车</button>
                 </div>
             </div>
         </div>
         <div class="hot-card">
-            <img src="hot2.png">
+            <img src="ti99.jpg">
             <div class="info">
-                <h4>体验单788w</h4>
-                <p>108元保底788w</p >
+                <h4>绝密788w体验单</h4>
+                <p>99保底788w，每次回购价格增加十元</p >
                 <div class="hot-buttons">
                     <button class="btn-detail" onclick="openDetail('p2')">查看详情</button>
-                    <button class="btn-cart" onclick="addCart('体验单788w',108)">加入购物车</button>
+                    <button class="btn-cart" onclick="addCart('绝密788w体验单',99)">加入购物车</button>
                 </div>
             </div>
         </div>
         <div class="hot-card">
-            <img src="hot3.png">
+            <img src="ti278.jpg">
             <div class="info">
-                <h4>体验单2288w</h4>
-                <p>268元保底2288w</p >
+                <h4>绝密2288w体验单</h4>
+                <p>278保底2288w，每次回购价格增加十元</p >
                 <div class="hot-buttons">
                     <button class="btn-detail" onclick="openDetail('p3')">查看详情</button>
-                    <button class="btn-cart" onclick="addCart('体验单2288w',268)">加入购物车</button>
+                    <button class="btn-cart" onclick="addCart('绝密2288w体验单',278)">加入购物车</button>
                 </div>
             </div>
         </div>
@@ -613,6 +688,8 @@ body{
     </div>
 </div>
 
+<script src="catalog.js"></script>
+<script src="cart.js"></script>
 <script>
 // 开场动画
 const splash = document.getElementById('splash');
@@ -637,8 +714,7 @@ function slide(){
 }
 setInterval(slide, 4000);
 
-// 购物车
-let cart = [];
+// 购物车（统一由 BZ_CART 管理，跨页面共享）
 const cartWrap = document.getElementById('cartWrap');
 const cartToggle = document.getElementById('cartToggle');
 const cartListEl = document.getElementById('cartList');
@@ -650,51 +726,47 @@ cartToggle.onclick = ()=>{
 }
 
 function renderCart(){
-    let total = 0;
+    const list = BZ_CART.get();
+    const total = BZ_CART.total();
     cartListEl.innerHTML = "";
-    cart.forEach((item,idx)=>{
+    list.forEach((item,idx)=>{
+        const sub = BZ_CATALOG.lineTotal(item.name, item.count);
         const div = document.createElement('div');
         div.className = "cart-item";
         div.innerHTML = `
             <div>${item.name} ×${item.count}</div>
             <div class="cart-ctrl">
                 <button onclick="cartMinus(${idx})">-</button>
-                <span>${item.count}</span>
+                <span>${sub}元</span>
                 <button onclick="cartPlus(${idx})">+</button>
                 <button onclick="cartDel(${idx})">×</button>
             </div>
         `
         cartListEl.appendChild(div);
-        total += item.price * item.count;
     })
     totalPriceEl.innerText = total;
 }
 
 function addCart(name,price){
-    const exist = cart.find(i=>i.name === name);
-    if(exist){exist.count +=1;}
-    else {cart.push({name,price,count:1});}
+    // 价格以商品目录为准，忽略页面传入的 price
+    BZ_CART.add(name);
     renderCart();
 }
-function cartPlus(idx){cart[idx].count +=1;renderCart();}
-function cartMinus(idx){
-    if(cart[idx].count>1) cart[idx].count -=1;
-    else cart.splice(idx,1);
-    renderCart();
-}
-function cartDel(idx){cart.splice(idx,1);renderCart();}
+function cartPlus(idx){BZ_CART.plus(idx);renderCart();}
+function cartMinus(idx){BZ_CART.minus(idx);renderCart();}
+function cartDel(idx){BZ_CART.remove(idx);renderCart();}
 // 详情弹窗
 function openDetail(type){
     let title,text;
     if(type==='p1'){
-        title="体验单1488w";
-        text="体验单168元保底1488w，每人限购一次，第二次及以后递增十元。";
+        title="绝密1488w体验单";
+        text="168保底1488w，每次回购价格增加十元（168、178、188…）。";
     }else if(type==='p2'){
-        title="体验单788w";
-        text="108元保底788w，每人限购一次，第二次及以后递增十元。";
+        title="绝密788w体验单";
+        text="99保底788w，每次回购价格增加十元（99、109、119…）。";
     }else if(type==='p3'){
-        title="体验单2288w";
-        text="体验单268元保底2288w，每人限购一次，第二次及以后递增十元。";
+        title="绝密2288w体验单";
+        text="278保底2288w，每次回购价格增加十元（278、288、298…）。";
     }
     document.getElementById('detailTitle').innerText = title;
     document.getElementById('detailText').innerText = text;
@@ -703,7 +775,7 @@ function openDetail(type){
 
 // 支付
 payBtn.onclick = ()=>{
-    if(cart.length === 0){alert("购物车是空的！");return;}
+    if(BZ_CART.quantity() === 0){alert("购物车是空的！");return;}
     document.getElementById('maskPaySelect').style.display = "flex";
 }
 function showPayQr(type){
@@ -740,5 +812,8 @@ function closeAll(){
     document.querySelectorAll('.mask').forEach(m=>m.style.display='none');
 }
 </script>
+<script src="checkout.js"></script>
+<script src="lightbox.js"></script>
+<script src="enhance.js"></script>
 </body>
 </html>

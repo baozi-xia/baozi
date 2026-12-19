@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <title>菜单合集 | 包子电竞</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="baozi.jpg">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{
@@ -87,17 +89,18 @@ body{
     font-size:14px;
 }
 </style>
+    <link rel="stylesheet" href="enhance.css">
 </head>
 <body>
 <div class="top-nav">
     <div class="nav-logo">包子CLUB</div>
     <div class="nav-menu">
-        <a href=" ">首页</a >
-        <a href="menu.html" class="active">菜单合集</a >
-        <a href="gift.html">礼物区</a >
-        <a href="player.html">陪玩专区</a >
-        <a href="./notice.html">陪玩下单须知</a >
-        <a href="#">好评展示</a >
+        <a href="index.html">首页</a>
+        <a href="menu.html" class="active">三角洲</a>
+        <a href="gift.html">礼物区</a>
+        <a href="player.html">陪玩专区</a>
+        <a href="notice.html">陪玩下单须知</a>
+        <a href="quanyi.html">老板权益</a>
     </div>
 </div>
 <div class="wrap">
@@ -108,18 +111,22 @@ body{
             <h4>体验单</h4>
             <p>点击进入体验单套餐</p >
         </div>
-        <div class="menu-card">
+        <div class="menu-card" onclick="location.href='baodi.html'">
             <div class="icon">💎</div>
             <h4>保底单</h4>
-            <p>后续上架保底套餐</p >
+            <p>点击进入保底单套餐</p >
         </div>
-        <div class="menu-card">
+        <div class="menu-card" onclick="location.href='quwei.html'">
             <div class="icon">🎪</div>
             <h4>趣味单</h4>
-            <p>后续上架趣味套餐</p >
+            <p>点击进入趣味单套餐</p >
         </div>
     </div>
     <div class="tip-text">✨ 开心游戏，快乐陪伴 ✨</div>
 </div>
+<script src="catalog.js"></script>
+<script src="cart.js"></script>
+<script src="lightbox.js"></script>
+<script src="enhance.js"></script>
 </body>
 </html>

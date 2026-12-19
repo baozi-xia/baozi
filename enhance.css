@@ -1,0 +1,243 @@
+/* ============================================================
+   包子电竞 · 全站视觉增强（统一文件）
+   包含：统一字体 / 背景氛围 / 卡片微交互 / 按钮质感 /
+         页面过渡 / 价格高亮 / 回到顶部 / 手机响应式
+   修改这里一处，全站 9 个页面同步生效。
+   ============================================================ */
+
+/* ---------- 1. 统一圆润中文字体 ---------- */
+body{
+    font-family:"PingFang SC","Microsoft YaHei UI","Microsoft YaHei",
+                "Hiragino Sans GB","Source Han Sans SC",system-ui,sans-serif !important;
+}
+
+/* ---------- 2. 背景氛围：淡渐变 + 柔光晕 ---------- */
+body{
+    background-color:#ffe6ef !important;
+    background-image:
+        radial-gradient(circle at 12% 18%, rgba(255,255,255,.55) 0 2px, transparent 3px),
+        radial-gradient(circle at 82% 30%, rgba(255,255,255,.45) 0 2px, transparent 3px),
+        radial-gradient(circle at 68% 78%, rgba(255,255,255,.4) 0 1.5px, transparent 2.5px),
+        radial-gradient(circle at 28% 66%, rgba(255,255,255,.4) 0 1.5px, transparent 2.5px),
+        radial-gradient(circle at 50% 8%,  rgba(255,255,255,.35) 0 2px, transparent 3px),
+        linear-gradient(180deg,#fff0f6 0%,#ffe6ef 45%,#ffdfec 100%) !important;
+    background-attachment:fixed;
+}
+/* 顶部导航毛玻璃质感 */
+.top-nav{
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    position:relative;
+    z-index:20;
+}
+
+/* ---------- 3. 卡片微交互 ---------- */
+.hot-card,.gift-card,.menu-card,.right-card,.player-card{
+    transition:transform .28s cubic-bezier(.2,.8,.3,1),box-shadow .28s ease;
+}
+.hot-card:hover,.gift-card:hover,.menu-card:hover,.right-card:hover,.player-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 16px 32px rgba(244,136,180,.32);
+}
+/* 卡片图片轻微放大 */
+.hot-card img,.gift-card img{
+    transition:transform .4s ease;
+}
+.hot-card:hover img,.gift-card:hover img{
+    transform:scale(1.04);
+}
+
+/* ---------- 4. 按钮质感 ---------- */
+.hot-buttons button,.view-btn,.enter-btn{
+    position:relative;
+    overflow:hidden;
+}
+/* 内高光 */
+.btn-cart,.view-btn{
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 12px rgba(244,136,180,.28);
+}
+.btn-cart:active,.view-btn:active,.enter-btn:active,.hot-buttons button:active{
+    transform:scale(.96);
+}
+/* 查看详情按钮的渐变描边 */
+.btn-detail{
+    background:linear-gradient(180deg,#fff,#fff6fa);
+}
+
+/* ---------- 5. 页面淡入过渡 ---------- */
+/* 只给主要内容区做极轻微淡入，不影响购物车/灯箱等浮层 */
+.top-nav,.hot-section,.gift-section,.wrap,.container,.action-buttons,.banner-section{
+    animation:pageFadeIn .35s ease;
+}
+@keyframes pageFadeIn{
+    from{opacity:.4;}
+    to{opacity:1;}
+}
+
+/* ---------- 6. 价格高亮 ---------- */
+.gift-price,.price,.item-price,.cart-total span{
+    font-weight:700;
+    letter-spacing:.3px;
+}
+
+/* ---------- 7. 回到顶部按钮 ---------- */
+#backTop{
+    position:fixed;
+    right:22px;
+    bottom:26px;
+    width:46px;
+    height:46px;
+    border:none;
+    border-radius:50%;
+    background:linear-gradient(180deg,#ff9ed1,#f488b4);
+    color:#fff;
+    font-size:22px;
+    line-height:46px;
+    text-align:center;
+    cursor:pointer;
+    box-shadow:0 6px 18px rgba(244,136,180,.5),inset 0 1px 0 rgba(255,255,255,.5);
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(12px);
+    transition:opacity .3s,transform .3s,visibility .3s;
+    z-index:9999;
+}
+#backTop.show{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+}
+#backTop:hover{
+    filter:brightness(1.08);
+}
+#backTop:active{
+    transform:scale(.92);
+}
+
+/* ---------- 8. 手机响应式适配 ---------- */
+
+/* 平板：≤ 900px */
+@media(max-width:900px){
+    .hot-grid,.gift-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+    .grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+/* 手机：≤ 640px */
+@media(max-width:640px){
+    /* 导航：允许换行，缩小间距 */
+    .top-nav{
+        flex-wrap:wrap;
+        padding:8px 10px 10px;
+        gap:6px;
+    }
+    .nav-logo{
+        width:100%;
+        text-align:center;
+        margin:0 0 4px;
+        font-size:18px;
+    }
+    .nav-menu{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:6px;
+        width:100%;
+    }
+    .nav-menu a{
+        font-size:15px;
+        padding:8px 13px;
+    }
+
+    /* 主容器留白收紧 */
+    .hot-section,.gift-section,.wrap,.container{
+        width:92vw !important;
+    }
+    .banner-container{
+        width:94vw;
+    }
+
+    /* 商品网格：手机两列；菜单/权益卡单列更清晰 */
+    .hot-grid,.gift-grid{
+        grid-template-columns:repeat(2,1fr);
+        gap:10px;
+    }
+    .grid{
+        grid-template-columns:1fr;
+        gap:14px;
+    }
+    .hot-card,.gift-card,.menu-card,.right-card{
+        border-radius:16px;
+    }
+    .hot-card .info,.gift-card .info{
+        padding:10px;
+    }
+    .hot-card h4,.gift-card h4{
+        font-size:14px;
+    }
+    .hot-card p,.gift-card p{
+        font-size:12px;
+    }
+
+    /* 标题缩小 */
+    .block-title,.hot-title,.page-title{
+        font-size:18px;
+        letter-spacing:2px;
+        margin:24px 0 14px;
+    }
+    .wing{
+        font-size:20px;
+    }
+
+    /* 按钮：手机上加大点击区域 */
+    .hot-buttons{
+        flex-direction:column;
+        gap:6px;
+    }
+    .hot-buttons button{
+        font-size:13px;
+        padding:9px 6px;
+    }
+
+    /* 三个功能按钮：手机横向排列改两列 */
+    .action-buttons{
+        grid-template-columns:repeat(3,1fr);
+        gap:8px;
+        width:94vw;
+    }
+    .action-btn{
+        padding:14px 4px;
+    }
+    .action-btn .icon{
+        font-size:26px;
+    }
+    .action-btn p{
+        font-size:13px;
+        letter-spacing:1px;
+    }
+    .action-btn::before{
+        inset:5px;
+    }
+
+    /* 开场动画适配 */
+    .shop-name{
+        font-size:34px;
+    }
+    .enter-btn{
+        padding:12px 36px;
+        font-size:15px;
+    }
+}
+
+/* 超窄屏：≤ 400px 商品网格改单列 */
+@media(max-width:400px){
+    .hot-grid,.gift-grid{
+        grid-template-columns:1fr;
+    }
+    .nav-menu a{
+        font-size:14px;
+        padding:7px 11px;
+    }
+}

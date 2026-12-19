@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <title>包子电竞 - 礼物区</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="baozi.jpg">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{
@@ -236,18 +238,19 @@ body{
     color:#7a4460;
 }
 </style>
+    <link rel="stylesheet" href="enhance.css">
 </head>
 <body>
 <!-- 导航 -->
 <div class="top-nav">
     <div class="nav-logo">包子CLUB</div>
     <div class="nav-menu">
-        <a href=" ">首页</a >
-        <a href="menu.html">三角洲</a >
-        <a href="gift.html" class="active">礼物区</a >
-        <a href="player.html">陪玩专区</a >
-        <a href="./notice.html">陪玩下单须知</a >
-        <a href="#">好评展示</a >
+        <a href="index.html">首页</a>
+        <a href="menu.html">三角洲</a>
+        <a href="gift.html" class="active">礼物区</a>
+        <a href="player.html">陪玩专区</a>
+        <a href="notice.html">陪玩下单须知</a>
+        <a href="quanyi.html">老板权益</a>
     </div>
 </div>
 
@@ -346,17 +349,11 @@ body{
     </div>
 </div>
 
+<script src="catalog.js"></script>
+<script src="cart.js"></script>
 <script>
 let pendingGiftName = "";
 let pendingGiftPrice = 0;
-
-function getCart(){
-    let raw = localStorage.getItem("cartData");
-    return raw ? JSON.parse(raw) : [];
-}
-function saveCart(list){
-    localStorage.setItem("cartData", JSON.stringify(list));
-}
 
 // 点击礼物加入购物车：先弹出填写名字
 function onGiftAdd(giftName, price){
@@ -373,20 +370,7 @@ document.getElementById("confirmAddBtn").onclick = function(){
         alert("必须填写接收礼物的陪玩名字！");
         return;
     }
-    let cart = getCart();
-    // 判断：同一个礼物+同一个陪玩名字算同一个商品，数量+1
-    const exist = cart.find(item=>item.name === pendingGiftName && item.target === targetName);
-    if(exist){
-        exist.count += 1;
-    }else{
-        cart.push({
-            name: pendingGiftName,
-            price: pendingGiftPrice,
-            count: 1,
-            target: targetName
-        });
-    }
-    saveCart(cart);
+    BZ_CART.add(pendingGiftName, 1, targetName);
     renderCart();
     closeAll();
     alert("礼物已加入购物车！");
@@ -397,10 +381,8 @@ function renderCart(){
     const cartListEl = document.getElementById("cartList");
     const totalPriceEl = document.getElementById("totalPrice");
     cartListEl.innerHTML = "";
-    let total = 0;
-    const cart = getCart();
+    const cart = BZ_CART.get();
     cart.forEach((item, idx)=>{
-        total += item.price * item.count;
         const div = document.createElement("div");
         div.className = "cart-item";
         div.innerHTML = `
@@ -408,38 +390,19 @@ function renderCart(){
             <div class="cart-item-note">送给：${item.target}</div>
             <div class="cart-ctrl">
                 <button onclick="cartPlus(${idx})">+</button>
-                <span>${item.count}</span>
+                <span>${BZ_CATALOG.lineTotal(item.name, item.count)}元</span>
                 <button onclick="cartMinus(${idx})">-</button>
                 <button onclick="cartDel(${idx})">×</button>
             </div>
         `;
         cartListEl.appendChild(div);
     })
-    totalPriceEl.innerText = total;
+    totalPriceEl.innerText = BZ_CART.total();
 }
 
-function cartPlus(idx){
-    let cart = getCart();
-    cart[idx].count += 1;
-    saveCart(cart);
-    renderCart();
-}
-function cartMinus(idx){
-    let cart = getCart();
-    if(cart[idx].count > 1){
-        cart[idx].count -= 1;
-    }else{
-        cart.splice(idx,1);
-    }
-    saveCart(cart);
-    renderCart();
-}
-function cartDel(idx){
-    let cart = getCart();
-    cart.splice(idx,1);
-    saveCart(cart);
-    renderCart();
-}
+function cartPlus(idx){ BZ_CART.plus(idx); renderCart(); }
+function cartMinus(idx){ BZ_CART.minus(idx); renderCart(); }
+function cartDel(idx){ BZ_CART.remove(idx); renderCart(); }
 
 // 购物车侧边栏开关
 document.getElementById("cartToggle").onclick = function(){
@@ -448,8 +411,7 @@ document.getElementById("cartToggle").onclick = function(){
 
 // 结算按钮
 document.getElementById("payBtn").onclick = function(){
-    const cart = getCart();
-    if(cart.length === 0){
+    if(BZ_CART.quantity() === 0){
         alert("购物车是空的！");
         return;
     }
@@ -471,12 +433,12 @@ function showPayQr(type){
     document.getElementById("maskPayQr").style.display = "flex";
 
     document.getElementById("copyOrderBtn").onclick = function(){
-        const cart = getCart();
+        const cart = BZ_CART.get();
         let orderText = "";
         cart.forEach(item=>{
             orderText += `赠送${item.name}×${item.count} 给${item.target}，`;
         })
-        orderText += `合计：${document.getElementById("totalPrice").innerText}元`;
+        orderText += `合计：${BZ_CART.total()}元`;
         navigator.clipboard.writeText(orderText);
         alert("订单已复制！");
     }
@@ -488,5 +450,8 @@ function closeAll(){
 
 renderCart();
 </script>
+<script src="checkout.js"></script>
+<script src="lightbox.js"></script>
+<script src="enhance.js"></script>
 </body>
 </html>

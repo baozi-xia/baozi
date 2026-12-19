@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <title>陪玩选购 | 包子电竞</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="baozi.jpg">
 <style>
 *{
     margin: 0;
@@ -351,15 +353,18 @@ audio::-webkit-media-controls-enclosure{
     cursor:pointer;
 }
 </style>
+    <link rel="stylesheet" href="enhance.css">
 </head>
 <body>
 <div class="top-nav">
     <div class="nav-logo">包子电竞</div>
     <div class="nav-menu">
-        <a href=" ">首页</a >
-        <a href="menu.html">三角洲</a >
-        <a href="gift.html">礼物区</a >
-        <a href="player.html" class="active">陪玩选购</a >
+        <a href="index.html">首页</a>
+        <a href="menu.html">三角洲</a>
+        <a href="gift.html">礼物区</a>
+        <a href="player.html" class="active">陪玩专区</a>
+        <a href="notice.html">陪玩下单须知</a>
+        <a href="quanyi.html">老板权益</a>
     </div>
 </div>
 
@@ -375,7 +380,7 @@ audio::-webkit-media-controls-enclosure{
             <span class="tag">绝密</span>
         </div>
         <div class="audio-wrap">
-            <audio controls src="qiu.mp3">
+            <audio controls src="qiu.mp3"></audio>
         </div>
         <button class="add-btn" onclick="addCart('小秋 x1h',88)">加入购物车</button>
     </div>
@@ -391,7 +396,7 @@ audio::-webkit-media-controls-enclosure{
             <span class="tag">绝密</span>
         </div>
         <div class="audio-wrap">
-            <audio controls src="dan1.mp3">
+            <audio controls src="dan1.mp3"></audio>
         </div>
         <button class="add-btn" onclick="addCart('蛋蛋 x1h',88)">加入购物车</button>
     </div>
@@ -407,7 +412,7 @@ audio::-webkit-media-controls-enclosure{
             <span class="tag">绝密</span>
         </div>
         <div class="audio-wrap">
-            <audio controls src="cheng.mp3">
+            <audio controls src="cheng.mp3"></audio>
         </div>
         <button class="add-btn" onclick="addCart('橙子 x1h',88)">加入购物车</button>
     </div>
@@ -423,7 +428,7 @@ audio::-webkit-media-controls-enclosure{
             <span class="tag">绝密</span>
         </div>
         <div class="audio-wrap">
-            <audio controls src="baozi.mp3">
+            <audio controls src="baozi.mp3"></audio>
         </div>
         <button class="add-btn" onclick="addCart('包子 x1h',88)">加入购物车</button>
     </div>
@@ -439,7 +444,7 @@ audio::-webkit-media-controls-enclosure{
             <span class="tag">机密</span>
         </div>
         <div class="audio-wrap">
-            <audio controls src="fanxi.mp3">
+            <audio controls src="fanxi.mp3"></audio>
         </div>
         <button class="add-btn" onclick="addCart('凡曦 x1h',78)">加入购物车</button>
     </div>
@@ -455,7 +460,7 @@ audio::-webkit-media-controls-enclosure{
             <span class="tag">绝密</span>
         </div>
         <div class="audio-wrap">
-            <audio controls src="long.mp3">
+            <audio controls src="long.mp3"></audio>
         </div>
         <button class="add-btn" onclick="addCart('龙王 x1h',128)">加入购物车</button>
     </div>
@@ -471,7 +476,7 @@ audio::-webkit-media-controls-enclosure{
             <span class="tag">绝密</span>
         </div>
         <div class="audio-wrap">
-            <audio controls src="hua.mp3">
+            <audio controls src="hua.mp3"></audio>
         </div>
         <button class="add-btn" onclick="addCart('樱花 x1h',128)">加入购物车</button>
     </div>
@@ -486,7 +491,7 @@ audio::-webkit-media-controls-enclosure{
             <span class="tag">绝密</span>
         </div>
         <div class="audio-wrap">
-            <audio controls src="xue.mp3">
+            <audio controls src="xue.mp3"></audio>
         </div>
         <button class="add-btn" onclick="addCart('雪球 x1h',128)">加入购物车</button>
     </div>
@@ -501,13 +506,13 @@ audio::-webkit-media-controls-enclosure{
             <span class="tag">绝密</span>
         </div>
         <div class="audio-wrap">
-            <audio controls src="xiaoai.mp3">
+            <audio controls src="xiaoai.mp3"></audio>
         </div>
         <button class="add-btn" onclick="addCart('小艾 x1h',88)">加入购物车</button>
     </div>
     <!-- 承诺 -->
     <div class="player-card">
-        <img class="avatar" src="chengnuo.jpg" alt="小艾">
+        <img class="avatar" src="chengnuo.jpg" alt="承诺">
         <div class="name">承诺</div>
         <div class="price">88元/小时</div>
         <div class="tag-group">
@@ -516,9 +521,9 @@ audio::-webkit-media-controls-enclosure{
             <span class="tag">绝密</span>
         </div>
         <div class="audio-wrap">
-            <audio controls src="chengnuo.mp3">
+            <audio controls src="chengnuo.mp3"></audio>
         </div>
-        <button class="add-btn" onclick="addCart('小艾 x1h',88)">加入购物车</button>
+        <button class="add-btn" onclick="addCart('承诺 x1h',88)">加入购物车</button>
     </div>
 </div>
 
@@ -570,61 +575,38 @@ audio::-webkit-media-controls-enclosure{
     </div>
 </div>
 
+<script src="catalog.js"></script>
+<script src="cart.js"></script>
 <script>
-// 购物车保存格式：{name,price,count}
-function getCart(){
-    let cart = localStorage.getItem("cart");
-    return cart ? JSON.parse(cart) : [];
-}
-function saveCart(list){
-    localStorage.setItem("cart",JSON.stringify(list));
-}
-
-// 加入购物车：同名合并数量
+// 购物车统一由 BZ_CART 管理
 function addCart(name,price){
-    let list = getCart();
-    let found = list.find(i=>i.name === name);
-    if(found){
-        found.count += 1;
-    }else{
-        list.push({name,price,count:1});
-    }
-    saveCart(list);
+    BZ_CART.add(name);
     updateCartBadge();
     renderCart();
     alert(name + " 已加入购物车");
 }
 
-// 修改数量
 function changeCount(name,delta){
-    let list = getCart();
-    let item = list.find(i=>i.name === name);
-    if(!item) return;
-    item.count += delta;
-    if(item.count <= 0){
-        list = list.filter(i=>i.name !== name);
-    }
-    saveCart(list);
+    const list = BZ_CART.get();
+    const idx = list.findIndex(i=>i.name === name);
+    if(idx === -1) return;
+    BZ_CART.setCount(idx, list[idx].count + delta);
     updateCartBadge();
     renderCart();
 }
 
 function updateCartBadge(){
-    let list = getCart();
-    let totalNum = list.reduce((s,i)=>s + i.count,0);
-    document.getElementById("cartNum").innerText = totalNum;
+    document.getElementById("cartNum").innerText = BZ_CART.quantity();
 }
 
 function renderCart(){
-    let list = getCart();
     let html = "";
-    let sum = 0;
-    list.forEach(item=>{
-        sum += item.price * item.count;
+    const list = BZ_CART.get();
+    list.forEach((item,idx)=>{
         html += `
         <div class="cart-item-row">
             <div class="item-name">${item.name}</div>
-            <div class="item-price">${item.price}元</div>
+            <div class="item-price">${BZ_CATALOG.lineTotal(item.name, item.count)}元</div>
             <div class="count-group">
                 <button class="count-btn" onclick="changeCount('${item.name}',-1)">-</button>
                 <span>${item.count}</span>
@@ -636,7 +618,7 @@ function renderCart(){
         html = `<div style="color:#999;text-align:center;padding:20px 0;">购物车是空的</div>`;
     }
     document.getElementById("cartList").innerHTML = html;
-    document.getElementById("cartTotal").innerText = sum;
+    document.getElementById("cartTotal").innerText = BZ_CART.total();
 }
 
 function openCart(){
@@ -652,14 +634,13 @@ function closeCart(){
 document.getElementById("cartOverlay").onclick = closeCart;
 
 function clearCart(){
-    saveCart([]);
+    BZ_CART.clear();
     updateCartBadge();
     renderCart();
 }
 
 function goPay(){
-    let list = getCart();
-    if(list.length === 0){
+    if(BZ_CART.quantity() === 0){
         alert("购物车是空的");
         return;
     }
@@ -682,15 +663,9 @@ function choosePay(type){
 }
 
 function showCopy(){
-    let list = getCart();
-    let sum = 0;
-    let descArr = [];
-    list.forEach(item=>{
-        sum += item.price * item.count;
-        descArr.push(`${item.name} ×${item.count}`);
-    });
+    let descArr = BZ_CART.get().map(item=>`${item.name} ×${item.count}`);
     let desc = descArr.join("、");
-    let text = `下单 ${desc}，共计 ${sum} 元`;
+    let text = `下单 ${desc}，共计 ${BZ_CART.total()} 元`;
     document.getElementById("copyBox").innerText = text;
     document.getElementById("payModal").classList.remove("show");
     document.getElementById("copyModal").classList.add("show");
@@ -723,5 +698,8 @@ document.getElementById("copyModal").onclick = function(e){
 updateCartBadge();
 renderCart();
 </script>
+<script src="checkout.js"></script>
+<script src="lightbox.js"></script>
+<script src="enhance.js"></script>
 </body>
 </html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>趣味单 | 包子电竞</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="baozi.jpg">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background-color:#ffe6ef;font-family:system-ui,sans-serif;}
+.top-nav{background:linear-gradient(180deg,#ffd1e4,#ffc2dd);border-bottom:1px solid #ffadd2;padding:0 24px;display:flex;align-items:center;justify-content:center;}
+.nav-logo{color:#d870a0;font-size:20px;font-weight:700;letter-spacing:1px;margin-right:32px;}
+.nav-menu{display:flex;gap:16px;}
+.nav-menu a{color:#7a4460;text-decoration:none;font-size:19px;padding:13px 24px;border-radius:999px;transition:0.2s;}
+.nav-menu a:hover,.nav-menu a.active{background:#f488b4;color:#fff;}
+.hot-section{width:min(84vw,1000px);margin:30px auto 50px;}
+.block-title{display:flex;align-items:center;justify-content:center;gap:14px;color:#d870a0;font-size:21px;font-weight:700;letter-spacing:4px;margin:36px 0 18px;}
+.block-title:first-child{margin-top:0;}
+.wing{font-size:24px;color:#f09ed1;display:inline-block;}
+.wing:last-child{transform:scaleX(-1);}
+.hot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.hot-card{background:linear-gradient(180deg,#fff7fb,#ffe6f2);border:1px solid #ffb8dc;border-radius:22px;overflow:hidden;box-shadow:0 6px 16px #ff9ed155;display:flex;flex-direction:column;}
+.hot-card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;}
+.hot-card .info{padding:14px;flex:1;display:flex;flex-direction:column;}
+.hot-card h4{color:#7a4460;font-size:16px;margin-bottom:8px;}
+.hot-card p{color:#a65f7f;font-size:13px;margin-bottom:12px;flex:1;}
+.hot-buttons{display:flex;gap:8px;}
+.hot-buttons button{flex:1;padding:10px 8px;border:none;border-radius:14px;font-size:14px;cursor:pointer;transition:0.2s;}
+.btn-detail{background:#fff;color:#d870a0;border:1px solid #ff9ed1 !important;}
+.btn-detail:hover{background:#ffe6f2;}
+.btn-cart{background:linear-gradient(180deg,#ff9ed1,#f488b4);color:#fff;}
+.btn-cart:hover{filter:brightness(1.08);}
+.cart-toggle{position:fixed;right:16px;bottom:16px;z-index:90;background:#f488b4;color:white;padding:12px 18px;border-radius:999px;cursor:pointer;font-weight:bold;}
+.cart-wrap{position:fixed;top:0;right:-380px;width:360px;height:100vh;background:#fff7fb;border-left:1px solid #ffb8dc;z-index:95;transition:right 0.3s ease;padding:20px;overflow-y:auto;}
+.cart-wrap.open{right:0;}
+.cart-item{display:flex;justify-content:space-between;align-items:center;background:#ffe6ef;padding:10px;border-radius:14px;margin-bottom:10px;}
+.cart-ctrl{display:flex;gap:6px;align-items:center;}
+.cart-ctrl button{width:24px;height:24px;border:none;border-radius:50%;cursor:pointer;}
+.cart-total{margin-top:16px;font-weight:bold;color:#b05780;font-size:18px;}
+.cart-pay-btn{width:100%;margin-top:12px;padding:12px;border:none;border-radius:16px;background:#f488b4;color:white;font-size:16px;cursor:pointer;}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:none;align-items:center;justify-content:center;z-index:120;}
+.modal{background:#fff;padding:26px;border-radius:24px;width:80%;max-width:340px;text-align:center;}
+.modal h3{color:#d878a0;margin-bottom:12px;}
+.modal img{width:220px;border-radius:12px;margin:12px 0;}
+.modal .btn{width:100%;padding:12px;border:none;border-radius:16px;background:#f8d7e6;color:#b05780;margin:8px 0;font-size:16px;cursor:pointer;}
+.close{margin-top:10px;color:#999;cursor:pointer;}
+.copy-tip{margin-top:10px;color:#7a4460;}
+.placeholder-tip{text-align:center;color:#c27896;font-size:13px;margin-bottom:8px;}
+/* 趣味单：档位选择 + 完整须知弹窗 */
+.tier-list{display:flex;flex-direction:column;gap:8px;margin:2px 0 10px;}
+.tier{background:#fff;border:1px solid #ffd0e5;border-radius:12px;padding:9px 10px;}
+.tier-line{margin-bottom:7px;line-height:1.5;}
+.tier-price{color:#d870a0;font-weight:700;font-size:15px;}
+.tier-note{color:#a65f7f;font-size:12px;}
+.tier .btn-cart{padding:7px;font-size:13px;}
+.hot-card .btn-detail{width:100%;margin-top:auto;padding:9px;}
+.modal-wide{max-width:560px;width:88%;}
+.detail-body{text-align:left;color:#7a4460;font-size:14px;line-height:1.8;max-height:60vh;overflow-y:auto;padding:4px 2px;}
+.detail-body .rule-h{color:#d870a0;font-weight:700;margin:14px 0 6px;padding-left:10px;border-left:3px solid #f488b4;}
+.detail-body .rule-t{position:relative;padding-left:16px;margin:6px 0;}
+.detail-body .rule-t::before{content:"•";position:absolute;left:3px;color:#f488b4;font-weight:bold;}
+</style>
+    <link rel="stylesheet" href="enhance.css">
+</head>
+<body>
+<div class="top-nav">
+    <div class="nav-logo">包子CLUB</div>
+    <div class="nav-menu">
+        <a href="index.html">首页</a>
+        <a href="menu.html" class="active">三角洲</a>
+        <a href="gift.html">礼物区</a>
+        <a href="player.html">陪玩专区</a>
+        <a href="notice.html">陪玩下单须知</a>
+        <a href="quanyi.html">老板权益</a>
+    </div>
+</div>
+
+<div class="hot-section">
+    <div class="block-title"><span class="wing">🪽</span>趣味单<span class="wing">🪽</span></div>
+    <div class="hot-grid" id="productGrid"></div>
+</div>
+
+<div class="cart-toggle" id="cartToggle">🛒 购物车</div>
+<div class="cart-wrap" id="cartWrap">
+    <h3>我的购物车</h3>
+    <div id="cartList"></div>
+    <div class="cart-total">合计：<span id="totalPrice">0</span> 元</div>
+    <button class="cart-pay-btn" id="payBtn">确认支付</button>
+</div>
+
+<div class="mask" id="maskDetail">
+    <div class="modal modal-wide">
+        <h3 id="detailTitle"></h3>
+        <div id="detailText" class="detail-body"></div>
+        <div class="close" onclick="closeAll()">关闭</div>
+    </div>
+</div>
+<div class="mask" id="maskPaySelect">
+    <div class="modal">
+        <h3>选择支付方式</h3>
+        <button class="btn" onclick="showPayQr('weixin')">微信支付</button>
+        <button class="btn" onclick="showPayQr('zhifubao')">支付宝支付</button>
+        <div class="close" onclick="closeAll()">关闭</div>
+    </div>
+</div>
+<div class="mask" id="maskPayQr">
+    <div class="modal">
+        <h3 id="payQrTitle"></h3>
+        <img id="payQrImg" src="" alt="支付码">
+        <div class="btn" id="copyOrderBtn">复制订单内容</div>
+        <p class="copy-tip">支付后请将复制内容以及支付截图发给客服进行派单。</p>
+        <div class="close" onclick="closeAll()">关闭</div>
+    </div>
+</div>
+
+<script src="catalog.js"></script>
+<script src="cart.js"></script>
+<script>
+// 本页商品：每个档位对应 catalog.js 里的一个商品（名称必须一致，价格由 catalog 统一计算）
+const PAGE_PRODUCTS = [
+  {
+    name: '包子の龟包收集者',
+    img: '龟包.jpg',
+    desc: '龟包收集趣味单',
+    tiers: [
+      { label: '588R', sku: '包子の龟包收集者 588档', note: '保底2088w，抢夺2个龟包' },
+      { label: '788R', sku: '包子の龟包收集者 788档', note: '保底3288w，抢夺3个龟包' },
+      { label: '1288R', sku: '包子の龟包收集者 1288档', note: '保底3288w，抢夺5个龟包' },
+    ],
+    rules: [
+      { t: '40格算作0.5个乌龟包；百万红、卡抵0.5个乌龟包；心、泪、炫彩抵1个乌龟包' },
+      { t: '撤离≥700w为有效对局、单局最多计入1个乌龟包（包括2个40包）' },
+      { t: '老板需要听从打手指挥' },
+      { t: '如故意藏物资/捣乱视为结单' },
+      { t: '一切解释权归包子电竞所有' },
+    ],
+  },
+  {
+    name: '包子の重返绝密',
+    img: '重返.jpg',
+    desc: '重返绝密趣味单',
+    tiers: [
+      { label: '体验版 428R', sku: '包子の重返绝密 体验版', note: '保底1688w' },
+      { label: '进阶版 688R', sku: '包子の重返绝密 进阶版', note: '保底2888w' },
+    ],
+    rules: [
+      { t: '打手选图，地图不限（指定地图加100）' },
+      { t: '此单保底仅计算绝密带出，机密物资=白送；机密物资≥200w为有效对局' },
+      { t: '此单正常炸补保底，丢包不计入也不炸补；机密炸补20w，绝密60w' },
+      { t: '老板不可故意送死、丢弃物资，发现结单处理；老板需把发客服本局具体收益截图' },
+      { t: '连炸五把可向客服更换打手，趣味单有进度不支持更换打手' },
+      { t: '绝密每撤离失败1局，就得去机密撤离一局（有效）才能返回绝密' },
+      { t: '一切解释权归包子电竞所有' },
+    ],
+  },
+  {
+    name: '包子电竞 节节高升',
+    img: '节节.jpg',
+    desc: '节节高升趣味单',
+    tiers: [
+      { label: '体验版 398R', sku: '包子电竞 节节高升 体验版', note: '保底1888w，累计2把撤离' },
+      { label: '进阶版 888R', sku: '包子电竞 节节高升 进阶版', note: '保底3688w，累计3把撤离' },
+    ],
+    rules: [
+      { t: '开始没有计入的对局即可白吃，重新开打' },
+      { t: '计入则下一对局带出比需要高于计入对局' },
+      { t: '下一局带出低于计入对局则白吃' },
+      { t: '高于第一次计入则可继续计入，下一轮带出类推' },
+      { t: '首局带出若低于800w，不计入节节高' },
+      { t: '老板出货可以不告知打手，但不能私藏物资' },
+      { t: '老板需要将每把撤离成功收益截图私发客服' },
+      { t: '老板若私藏物资被实锤，直接结单无售后' },
+      { t: '单局撤离物资带出要比上局高，首局必须走极限闸；撤离成功后打手可选择本局是否计入节节高' },
+      { t: '一切解释权归包子电竞所有' },
+    ],
+  },
+  {
+    name: '大哥别杀我',
+    img: '大哥.jpg',
+    desc: '两位打手各揣一个可检视地图特产3*3，带板板去绝航认大哥，一共两次机会',
+    tiers: [
+      { label: '628R', sku: '大哥别杀我', note: '保底888w' },
+    ],
+    rules: [
+      { h: '玩法前提：进行两把对局' },
+      { t: '两把都撤离成功 → 玩法一' },
+      { t: '一把成功一把失败 → 玩法二' },
+      { t: '两把均失败 → 玩法三' },
+      { h: '玩法一（两把成功）' },
+      { t: '带老板养只鼠鼠一起拉闸撤，带出物资888w以上，保底增加鼠鼠主动上贡价值*10（上限1000w）；若一直养不到鼠鼠，则需打够3888w保底并带出一个百万大红才可结单' },
+      { h: '玩法二（一把成功）' },
+      { t: '打够保底金额+撤离成功×5的保底总数' },
+      { h: '玩法三（均失败）' },
+      { t: '带板板杀穿绝航，清图两次（若丢包撤已使用也算清图）' },
+      { h: '下单须知' },
+      { t: '本单全包卡，默认绝航' },
+      { t: '认大哥期间，所获物资全归板板所有均不计入保底' },
+      { t: '本单趣味性较强，不接受打法客诉，不可中途更换打手或退单' },
+      { t: '@包子' },
+      { t: '一切解释权归包子电竞所有' },
+    ],
+  },
+];
+const PAGE_CATEGORY = 'quwei';
+const PAGE_TITLE = '趣味单';
+
+function renderProducts(){
+    const grid = document.getElementById('productGrid');
+    if(!PAGE_PRODUCTS.length){
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#c27896;padding:40px 0;">商品清单尚未导入，稍后补充。</div>';
+        return;
+    }
+    grid.innerHTML = PAGE_PRODUCTS.map((p,idx)=>`
+        <div class="hot-card">
+            <img src="${p.img}" alt="${p.name}">
+            <div class="info">
+                <h4>${p.name}</h4>
+                <p>${p.desc}</p>
+                <div class="tier-list">
+                    ${p.tiers.map(t=>`
+                        <div class="tier">
+                            <div class="tier-line"><span class="tier-price">${t.label}</span><span class="tier-note">${t.note}</span></div>
+                            <button class="btn-cart" onclick="addCart('${t.sku}')">加入购物车</button>
+                        </div>`).join('')}
+                </div>
+                <button class="btn-detail" onclick="openDetail(${idx})">📋 完整须知</button>
+            </div>
+        </div>`).join('');
+}
+
+const cartWrap = document.getElementById('cartWrap');
+const cartToggle = document.getElementById('cartToggle');
+const cartListEl = document.getElementById('cartList');
+const totalPriceEl = document.getElementById('totalPrice');
+const payBtn = document.getElementById('payBtn');
+cartToggle.onclick = ()=>cartWrap.classList.toggle('open');
+
+function addCart(name){ BZ_CART.add(name); renderCart(); }
+function cartPlus(idx){ BZ_CART.plus(idx); renderCart(); }
+function cartMinus(idx){ BZ_CART.minus(idx); renderCart(); }
+function cartDel(idx){ BZ_CART.remove(idx); renderCart(); }
+
+function renderCart(){
+    const cart = BZ_CART.get();
+    let total = 0;
+    cartListEl.innerHTML = "";
+    cart.forEach((item,idx)=>{
+        const sub = BZ_CATALOG.lineTotal(item.name, item.count);
+        total += sub;
+        const div = document.createElement('div');
+        div.className = "cart-item";
+        div.innerHTML = `<div>${item.name} ×${item.count}</div>
+            <div class="cart-ctrl">
+                <button onclick="cartMinus(${idx})">-</button>
+                <span>${sub}元</span>
+                <button onclick="cartPlus(${idx})">+</button>
+                <button onclick="cartDel(${idx})">×</button>
+            </div>`;
+        cartListEl.appendChild(div);
+    })
+    totalPriceEl.innerText = total;
+}
+
+function openDetail(idx){
+    const p = PAGE_PRODUCTS[idx];
+    if(!p) return;
+    document.getElementById('detailTitle').innerText = p.name + ' · 完整须知';
+    const body = document.getElementById('detailText');
+    body.innerHTML = (p.rules || []).map(r => r.h
+        ? '<div class="rule-h">' + r.h + '</div>'
+        : '<div class="rule-t">' + r.t + '</div>').join('');
+    document.getElementById('maskDetail').style.display = "flex";
+}
+
+payBtn.onclick = ()=>{
+    if(BZ_CART.quantity() === 0){alert("购物车是空的！");return;}
+    document.getElementById('maskPaySelect').style.display = "flex";
+}
+function showPayQr(type){
+    closeAll();
+    const titleEl = document.getElementById('payQrTitle');
+    const imgEl = document.getElementById('payQrImg');
+    if(type==='weixin'){ titleEl.innerText="微信支付"; imgEl.src="weixin.jpg"; }
+    else{ titleEl.innerText="支付宝支付"; imgEl.src="zhifubao.jpg"; }
+    document.getElementById('maskPayQr').style.display = "flex";
+    document.getElementById('copyOrderBtn').onclick = ()=>{
+        const cart = BZ_CART.get();
+        let str = "";
+        cart.forEach(item=>{ str += `${item.name} ×${item.count}，小计${BZ_CATALOG.lineTotal(item.name, item.count)}元；`; })
+        str += `合计：${BZ_CART.total()}元`;
+        navigator.clipboard.writeText(str);
+        alert("订单内容已复制！");
+    }
+}
+function closeAll(){ document.querySelectorAll('.mask').forEach(m=>m.style.display='none'); }
+
+renderProducts();
+renderCart();
+</script>
+<script src="checkout.js"></script>
+<script src="lightbox.js"></script>
+<script src="enhance.js"></script>
+</body>
+</html>

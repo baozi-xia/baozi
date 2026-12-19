@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <title>体验单 | 包子电竞</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="baozi.jpg">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{
@@ -62,7 +64,9 @@ body{
 .wing{
     font-size:24px;
     color:#f09ed1;
+    display:inline-block;
 }
+.wing:last-child{transform:scaleX(-1);}
 .hot-grid{
     display:grid;
     grid-template-columns:repeat(3,1fr);
@@ -240,17 +244,18 @@ body{
     color:#7a4460;
 }
 </style>
+    <link rel="stylesheet" href="enhance.css">
 </head>
 <body>
 <div class="top-nav">
     <div class="nav-logo">包子CLUB</div>
     <div class="nav-menu">
-        <a href=" ">首页</a >
-        <a href="menu.html">菜单合集</a >
-        <a href="gift.html">礼物区</a >
-        <a href="player.html">陪玩专区</a >
-        <a href="./notice.html">陪玩下单须知</a >
-        <a href="#">好评展示</a >
+        <a href="index.html">首页</a>
+        <a href="menu.html" class="active">三角洲</a>
+        <a href="gift.html">礼物区</a>
+        <a href="player.html">陪玩专区</a>
+        <a href="notice.html">陪玩下单须知</a>
+        <a href="quanyi.html">老板权益</a>
     </div>
 </div>
 
@@ -262,35 +267,35 @@ body{
     </div>
     <div class="hot-grid">
         <div class="hot-card">
-            <img src="ti108.png">
+            <img src="ti99.jpg">
             <div class="info">
-                <h4>体验单788w</h4>
-                <p>108元保底788w</p >
+                <h4>绝密788w体验单</h4>
+                <p>99保底788w，每次回购价格增加十元</p >
                 <div class="hot-buttons">
                     <button class="btn-detail" onclick="openDetail('p1')">查看详情</button>
-                    <button class="btn-cart" onclick="addCart('体验单788w',108,'exp')">加入购物车</button>
+                    <button class="btn-cart" onclick="addCart('绝密788w体验单',99,'exp')">加入购物车</button>
                 </div>
             </div>
         </div>
         <div class="hot-card">
-            <img src="ti168.png">
+            <img src="ti168.jpg">
             <div class="info">
-                <h4>体验单1488w</h4>
-                <p>168元保底1488w</p >
+                <h4>绝密1488w体验单</h4>
+                <p>168保底1488w，每次回购价格增加十元</p >
                 <div class="hot-buttons">
                     <button class="btn-detail" onclick="openDetail('p2')">查看详情</button>
-                    <button class="btn-cart" onclick="addCart('体验单1488w',168,'exp')">加入购物车</button>
+                    <button class="btn-cart" onclick="addCart('绝密1488w体验单',168,'exp')">加入购物车</button>
                 </div>
             </div>
         </div>
         <div class="hot-card">
-            <img src="ti268.png">
+            <img src="ti278.jpg">
             <div class="info">
-                <h4>体验单2288w</h4>
-                <p>268元保底2288w</p >
+                <h4>绝密2288w体验单</h4>
+                <p>278保底2288w，每次回购价格增加十元</p >
                 <div class="hot-buttons">
                     <button class="btn-detail" onclick="openDetail('p3')">查看详情</button>
-                    <button class="btn-cart" onclick="addCart('体验单2288w',268,'exp')">加入购物车</button>
+                    <button class="btn-cart" onclick="addCart('绝密2288w体验单',278,'exp')">加入购物车</button>
                 </div>
             </div>
         </div>
@@ -303,13 +308,13 @@ body{
     </div>
     <div class="hot-grid">
         <div class="hot-card">
-            <img src="ti1000.png">
+            <img src="ti1000.jpg">
             <div class="info">
-                <h4>体验单1000w</h4>
-                <p>99元保底1000w</p >
+                <h4>机密1000w体验单</h4>
+                <p>99保底1000w，每次回购价格增加十元</p >
                 <div class="hot-buttons">
                     <button class="btn-detail" onclick="openDetail('p4')">查看详情</button>
-                    <button class="btn-cart" onclick="addCart('体验单1000w',99,'exp')">加入购物车</button>
+                    <button class="btn-cart" onclick="addCart('机密1000w体验单',99,'exp')">加入购物车</button>
                 </div>
             </div>
         </div>
@@ -343,22 +348,16 @@ body{
 <div class="mask" id="maskPayQr">
     <div class="modal">
         <h3 id="payQrTitle"></h3>
-        < img id="payQrImg" src="" alt="支付码">
+        <img id="payQrImg" src="" alt="支付码">
         <div class="btn" id="copyOrderBtn">复制订单内容</div>
         <p class="copy-tip">支付后请将复制内容以及支付截图发给客服进行派单。</p >
         <div class="close" onclick="closeAll()">关闭</div>
     </div>
 </div>
 
+<script src="catalog.js"></script>
+<script src="cart.js"></script>
 <script>
-function getCart(){
-    let raw = localStorage.getItem("cartData");
-    return raw ? JSON.parse(raw) : [];
-}
-function saveCart(list){
-    localStorage.setItem("cartData", JSON.stringify(list));
-}
-
 const cartWrap = document.getElementById('cartWrap');
 const cartToggle = document.getElementById('cartToggle');
 const cartListEl = document.getElementById('cartList');
@@ -369,74 +368,30 @@ cartToggle.onclick = ()=>{
     cartWrap.classList.toggle('open');
 }
 
-function addCart(name, basePrice, type = "normal") {
-  let cart = getCart();
-  const exist = cart.find(i => i.name === name);
-  if (type === "exp") {
-    if (exist) {
-      exist.count += 1;
-    } else {
-      cart.push({ name, basePrice, count: 1, type });
-    }
-  } else {
-    if (exist) {
-      exist.count += 1;
-    } else {
-      cart.push({ name, price: basePrice, count: 1, type });
-    }
-  }
-  saveCart(cart);
+// 计价与购物车统一由 BZ_CATALOG / BZ_CART 处理（逐份递增：第 n 份 = 底价 + 10×(n-1)）
+function addCart(name, basePrice, type = "exp") {
+  BZ_CART.add(name);
   renderCart();
 }
 
-function cartPlus(idx) {
-  let cart = getCart();
-  const item = cart[idx];
-  item.count += 1;
-  saveCart(cart);
-  renderCart();
-}
-
-function cartMinus(idx) {
-  let cart = getCart();
-  const item = cart[idx];
-  if (item.count > 1) {
-    item.count -= 1;
-  } else {
-    cart.splice(idx, 1);
-  }
-  saveCart(cart);
-  renderCart();
-}
-
-function cartDel(idx) {
-  let cart = getCart();
-  cart.splice(idx, 1);
-  saveCart(cart);
-  renderCart();
-}
+function cartPlus(idx) { BZ_CART.plus(idx); renderCart(); }
+function cartMinus(idx) { BZ_CART.minus(idx); renderCart(); }
+function cartDel(idx) { BZ_CART.remove(idx); renderCart(); }
 
 function renderCart() {
+  const cart = BZ_CART.get();
   let total = 0;
   cartListEl.innerHTML = "";
-  const cart = getCart();
   cart.forEach((item, idx) => {
-    let itemTotal;
-    if (item.type === "exp") {
-      // 第一份原价，后面每一份 +10
-      itemTotal = item.basePrice + (item.count - 1) * (item.basePrice + 10);
-    } else {
-      itemTotal = item.price * item.count;
-    }
-    total += itemTotal;
-
+    const sub = BZ_CATALOG.lineTotal(item.name, item.count);
+    total += sub;
     const div = document.createElement('div');
     div.className = "cart-item";
     div.innerHTML = `
         <div>${item.name} ×${item.count}</div>
         <div class="cart-ctrl">
             <button onclick="cartMinus(${idx})">-</button>
-            <span>${item.count}</span>
+            <span>${sub}元</span>
             <button onclick="cartPlus(${idx})">+</button>
             <button onclick="cartDel(${idx})">×</button>
         </div>
@@ -449,17 +404,17 @@ function renderCart() {
 function openDetail(type){
     let title,text;
     if(type==='p1'){
-        title="体验单788w";
-        text="108元保底788w，第一次原价，第二次及以后每份递增十元。";
+        title="绝密788w体验单";
+        text="99保底788w，每次回购价格增加十元（99、109、119…）。";
     }else if(type==='p2'){
-        title="体验单1488w";
-        text="168元保底1488w，第一次原价，第二次及以后每份递增十元。";
+        title="绝密1488w体验单";
+        text="168保底1488w，每次回购价格增加十元（168、178、188…）。";
     }else if(type==='p3'){
-        title="体验单2288w";
-        text="268元保底2288w，第一次原价，第二次及以后每份递增十元。";
+        title="绝密2288w体验单";
+        text="278保底2288w，每次回购价格增加十元（278、288、298…）。";
     }else if(type==='p4'){
-        title="体验单1000w";
-        text="99元保底1000w，第一次原价，第二次及以后每份递增十元。";
+        title="机密1000w体验单";
+        text="99保底1000w，每次回购价格增加十元（99、109、119…）。";
     }
     document.getElementById('detailTitle').innerText = title;
     document.getElementById('detailText').innerText = text;
@@ -467,8 +422,7 @@ function openDetail(type){
 }
 
 payBtn.onclick = ()=>{
-    const cart = getCart();
-    if(cart.length === 0){alert("购物车是空的！");return;}
+    if(BZ_CART.quantity() === 0){alert("购物车是空的！");return;}
     document.getElementById('maskPaySelect').style.display = "flex";
 }
 function showPayQr(type){
@@ -484,18 +438,12 @@ function showPayQr(type){
     }
     document.getElementById('maskPayQr').style.display = "flex";
     document.getElementById('copyOrderBtn').onclick = ()=>{
-        const cart = getCart();
+        const cart = BZ_CART.get();
         let str = "";
-        cart.forEach(i=>{
-            let t;
-            if(i.type==="exp"){
-                t = i.basePrice + (i.count - 1)*(i.basePrice+10);
-            }else{
-                t = i.price * i.count;
-            }
-            str += `${i.name} ×${i.count}，小计${t}元；`;
+        cart.forEach((item,idx)=>{
+            str += `${item.name} ×${item.count}，小计${BZ_CATALOG.lineTotal(item.name, item.count)}元；`;
         })
-        str += `合计：${document.getElementById('totalPrice').innerText}元`;
+        str += `合计：${BZ_CART.total()}元`;
         navigator.clipboard.writeText(str);
         alert("订单内容已复制！");
     }
@@ -506,5 +454,8 @@ function closeAll(){
 
 renderCart();
 </script>
+<script src="checkout.js"></script>
+<script src="lightbox.js"></script>
+<script src="enhance.js"></script>
 </body>
 </html>

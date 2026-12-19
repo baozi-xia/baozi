@@ -1,0 +1,12 @@
+# 本地备份目录（含旧版本代码，不上传）
+backup_*/
+backup_20261219/
+backup_before_polish_*/
+
+# 运行时数据（静态部署用不到）
+data/
+
+# 系统临时文件
+Thumbs.db
+Desktop.ini
+.DS_Store
