@@ -52,6 +52,7 @@
     '雪球 x1h': { price: 128, mode: 'fixed', category: 'player' },
     '小艾 x1h': { price: 88, mode: 'fixed', category: 'player' },
     '承诺 x1h': { price: 88, mode: 'fixed', category: 'player' },
+    '小雅 x1h': { price: 88, mode: 'fixed', category: 'player' },
 
     // 趣味单（固定价，每个档位作为一个独立商品）
     // ① 包子の龟包收集者

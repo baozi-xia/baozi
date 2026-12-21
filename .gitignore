@@ -10,3 +10,6 @@ data/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# 设计源文件标记（非网站运行需要）
+*.miora
